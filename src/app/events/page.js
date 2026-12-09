@@ -55,7 +55,7 @@ export default function EventsPage() {
           <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--wine-light)]">
-                What's Coming
+                What&apos;s Coming
               </p>
 
               <h2 className="text-2xl font-bold text-white sm:text-3xl">
