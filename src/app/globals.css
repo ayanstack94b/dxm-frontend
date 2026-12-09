@@ -51,6 +51,24 @@
   /* Shared styles */
   --button-radius: 8px;
   --button-transition: 250ms ease;
+
+    /* Glassmorphism system */
+
+  --glass-bg: rgba(20, 17, 19, 0.65);
+  --glass-bg-hover: rgba(32, 24, 28, 0.78);
+
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-hover: rgba(255, 255, 255, 0.18);
+
+  --glass-blur: 18px;
+  --glass-blur-strong: 24px;
+
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.30);
+
+  --glass-radius: 14px;
+  --glass-transition: 300ms ease;
+
+
 }
 
 /* Global reset */
@@ -306,6 +324,10 @@ button {
     display: none;
   }
 
+    .glass-card {
+    transition: none;
+  }
+
   .main-cta,
   .secondary-btn,
   .ghost-btn,
@@ -319,6 +341,73 @@ button {
     transform: none;
   }
 }
+
+ 
+
+
+  /* =========================================
+   GLASSMORPHISM SYSTEM
+========================================= */
+
+/* Standard glass surface */
+
+.glass-surface {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--glass-radius);
+}
+
+/* Interactive glass card */
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+
+  box-shadow: var(--glass-shadow);
+
+  transition:
+    background var(--glass-transition),
+    border-color var(--glass-transition),
+    transform var(--glass-transition);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+/* Stronger glass for floating elements */
+
+.glass-strong {
+  background: rgba(15, 13, 15, 0.78);
+  border: 1px solid var(--glass-border);
+
+  backdrop-filter: blur(var(--glass-blur-strong));
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong));
+
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--glass-radius);
+}
+
+/* Navigation glass */
+.glass-nav {
+  background: rgba(45, 45, 45, 0.30);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 /* =============================================== Uses Example =========================================== 
 
 Primary: main-cta shine

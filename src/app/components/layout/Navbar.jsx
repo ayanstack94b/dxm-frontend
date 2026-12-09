@@ -8,18 +8,21 @@ import {
     FiX,
     FiArrowUpRight,
 } from "react-icons/fi";
+import { usePathname } from "next/navigation";
+
 
 const navigationLinks = [
     { label: "Home", href: "/" },
-    { label: "Events", href: "#events" },
-    { label: "About DXM", href: "#about" },
-    { label: "Bands / Artists", href: "#artists" },
-    { label: "Contact", href: "#contact" },
+    { label: "Events", href: "/events" },
+    { label: "About DXM", href: "/about" },
+    { label: "Bands / Artists", href: "/artists" },
+    { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const pathname = usePathname();
 
     // Detect scrolling
     useEffect(() => {
@@ -69,9 +72,7 @@ export default function Navbar() {
             {/* ================= NAVBAR ================= */}
 
             <header
-                className={`sticky top-0  z-50 w-full border-b transition-colors duration-300 ${scrolled
-                        ? "border-white/10 bg-neutral-950/90 shadow-lg backdrop-blur-xl"
-                        : "border-white/10 bg-neutral-950/40 backdrop-blur-md"
+                className={`glass-nav sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? "shadow-lg" : ""
                     }`}
             >
                 <nav
@@ -97,20 +98,34 @@ export default function Navbar() {
                     {/* Desktop Navigation */}
 
                     <div className="hidden items-center gap-7 lg:flex xl:gap-9">
-                        {navigationLinks.map((link) => (
-                            <Link
-                                key={link.label}
-                                href={link.href}
-                                className="text-sm font-medium text-neutral-300 transition-colors duration-200 hover:text-white"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
+                        {navigationLinks.map((link) => {
+                            const isActive = pathname === link.href;
+
+                            return (
+                                <Link
+                                    key={link.label}
+                                    href={link.href}
+                                    aria-current={isActive ? "page" : undefined}
+                                    className={`relative py-2 text-sm font-medium transition-colors duration-200 ${isActive
+                                            ? "text-white"
+                                            : "text-neutral-300 hover:text-white"
+                                        }`}
+                                >
+                                    {link.label}
+
+                                    {/* Active underline */}
+                                    <span
+                                        className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#A71930] transition-transform duration-300 ${isActive ? "scale-x-100" : "scale-x-0"
+                                            }`}
+                                    />
+                                </Link>
+                            );
+                        })}
 
                         {/* For Bands CTA */}
 
                         <Link
-                            href="#contact"
+                            href="/for-bands"
                             className="group main-cta shine inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-black transition-colors duration-200 hover:bg-neutral-300"
                         >
                             For Bands
