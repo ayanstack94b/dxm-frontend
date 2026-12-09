@@ -11,35 +11,37 @@ export default function EventTypeSelector({
     ];
 
     return (
-        <div
-            className="grid grid-cols-2 gap-3 sm:gap-5"
-            role="group"
-            aria-label="Select event type"
-        >
-            {options.map((option) => {
-                const isActive = activeType === option.value;
+        <div className="flex justify-center">
+            <div
+                role="group"
+                aria-label="Select event type"
+                className="relative flex w-full max-w-[420px] items-center rounded-full border border-white/10 bg-black/50 p-1 backdrop-blur-md"
+            >
+                <span
+                    className="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-gradient-to-r from-[#641B32] to-[#8C2045] shadow-[0_0_15px_rgba(194,24,75,0.2)] transition-transform duration-300 ease-out"
+                    style={{
+                        transform:
+                            activeType === "tour"
+                                ? "translateX(100%)"
+                                : "translateX(0)",
+                    }}
+                />
 
-                return (
+                {options.map((option) => (
                     <button
                         key={option.value}
                         type="button"
                         onClick={() => onChange?.(option.value)}
-                        aria-pressed={isActive}
-                        className={`group relative flex min-h-20 items-center justify-center overflow-hidden rounded-xl border px-4 py-5 text-center transition-all duration-300 sm:min-h-28 sm:rounded-2xl ${isActive
-                                ? "border-[#8C2045] bg-[#641B32]/30 text-white"
-                                : "border-white/10 bg-white/[0.03] text-white/50 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"
+                        aria-pressed={activeType === option.value}
+                        className={`relative z-10 flex-1 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] transition-colors duration-300 ${activeType === option.value
+                                ? "text-white"
+                                : "text-white/45 hover:text-white/80"
                             }`}
                     >
-                        {isActive && (
-                            <span className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#641B32] to-[#C2184B]" />
-                        )}
-
-                        <span className="relative text-xl font-black uppercase tracking-[0.12em] sm:text-3xl">
-                            {option.label}
-                        </span>
+                        {option.label}
                     </button>
-                );
-            })}
+                ))}
+            </div>
         </div>
     );
 }
