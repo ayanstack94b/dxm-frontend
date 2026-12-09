@@ -1,13 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import {
-    FiMenu,
-    FiX,
-    FiArrowUpRight,
-} from "react-icons/fi";
+import {FiMenu,FiX,FiArrowUpRight} from "react-icons/fi";
 import { usePathname } from "next/navigation";
 
 
@@ -22,15 +18,30 @@ const navigationLinks = [
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
+
+    const lastScrollY = useRef(0);
     const pathname = usePathname();
 
-    // Detect scrolling
+    // Navbar scroll direction behavior
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 40);
+            const currentScrollY = window.scrollY;
+            const scrollDifference = currentScrollY - lastScrollY.current;
+
+            if (currentScrollY <= 10) {
+                setIsVisible(true);
+            } else if (scrollDifference > 5) {
+                setIsVisible(false);
+            } else if (scrollDifference < -5) {
+                setIsVisible(true);
+            }
+
+            lastScrollY.current = currentScrollY;
+            setScrolled(currentScrollY > 40);
         };
 
-        handleScroll();
+        lastScrollY.current = window.scrollY;
 
         window.addEventListener("scroll", handleScroll, {
             passive: true,
@@ -72,8 +83,10 @@ export default function Navbar() {
             {/* ================= NAVBAR ================= */}
 
             <header
-                className={`glass-nav sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? "shadow-lg" : ""
-                    }`}
+                className={`glass-nav sticky top-0 z-50 w-full transition-all duration-500 ease-in-out ${isVisible
+                        ? "translate-y-0"
+                        : "-translate-y-full"
+                    } ${scrolled ? "shadow-lg" : ""}`}
             >
                 <nav
                     className="flex h-20 w-full items-center justify-between px-5 sm:px-8 lg:px-10"
