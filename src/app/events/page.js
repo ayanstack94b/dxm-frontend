@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EventCard from "../components/events/EventCard";
-
-
+import EventHero from "../components/events/EventHero";
+import { getBanners } from "../../lib/events";
 
 
 const filters = [
@@ -20,6 +20,34 @@ const pastEvents = [];
 export default function EventsPage() {
   const [activeFilter, setActiveFilter] = useState("all");
 
+  const [banners, setBanners] = useState([]);
+  const [bannerError, setBannerError] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchBanners = async () => {
+      try {
+        const data = await getBanners();
+
+        if (isMounted) {
+          setBanners(data);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setBannerError(error.message || "Failed to load banners.");
+        }
+      }
+    };
+
+    fetchBanners();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+
   const filteredEvents =
     activeFilter === "all"
       ? upcomingEvents
@@ -27,30 +55,46 @@ export default function EventsPage() {
 
   return (
     <>
-
       <main className="min-h-screen">
-        {/* Page Introduction */}
-        <section className="mx-auto max-w-7xl px-5 pb-12 pt-32 sm:px-8 lg:px-12 lg:pt-40">
-          <div className="max-w-3xl space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--wine-light)]">
-              Diabolus Ex Machina / Events
-            </p>
+        {/* Banner with Floating Page Introduction */}
+        <section className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="relative isolate">
+            {/* Banner Carousel */}
+            {bannerError ? (
+              <p className="text-sm text-red-400">{bannerError}</p>
+            ) : banners.length > 0 ? (
+              <EventHero slides={banners} />
+            ) : (
+              <div className="glass-surface flex min-h-[450px] items-center justify-center rounded-2xl sm:min-h-[560px] lg:min-h-[680px] xl:min-h-[760px]">
+                <p className="text-sm text-white/50">Loading banners...</p>
+              </div>
+            )}
 
-            <h1 className="text-4xl font-bold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-7xl">
-              Live Beyond
-              <br />
-              The Ordinary.
-            </h1>
+            {/* Floating Page Introduction */}
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-start justify-start p-5 pt-10 sm:p-10 sm:pt-14 lg:p-14 lg:pt-16">
+              <div className="max-w-3xl space-y-4 sm:space-y-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C2184B] sm:text-xs sm:tracking-[0.25em]">
+                  Diabolus Ex Machina / Events
+                </p>
 
-            <p className="max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
-              Discover upcoming extreme metal gigs, underground festivals and
-              tours. Experience the underground metal scene with DXM India.
-            </p>
+                <h1 className="text-3xl font-bold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-7xl">
+                  Live Beyond
+                  <br />
+                  The Ordinary.
+                </h1>
+
+                <p className="max-w-md text-xs leading-relaxed text-white/75 sm:text-sm lg:text-base">
+                  Discover upcoming extreme metal gigs, underground festivals
+                  and tours. Experience the underground metal scene with DXM
+                  India.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Upcoming Events */}
-        <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-12">
+        <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
           {/* Section Heading */}
           <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div className="space-y-2">
@@ -113,7 +157,7 @@ export default function EventsPage() {
         </section>
 
         {/* Past Events */}
-        <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-12">
+        <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
           <div className="mb-8 space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--wine-light)]">
               From The Archives
@@ -153,7 +197,6 @@ export default function EventsPage() {
           )}
         </section>
       </main>
-
     </>
   );
 }
