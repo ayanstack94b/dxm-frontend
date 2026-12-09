@@ -70,7 +70,7 @@ export default function EventsPage() {
         });
 
         if (isMounted) {
-          setEvents(response.events || []);
+          setEvents(response.data || []);
         }
       } catch (error) {
         if (isMounted) {
@@ -154,13 +154,13 @@ export default function EventsPage() {
 
       {/* Loading and Error State */}
       {eventError ? (
-        <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
+        <section className="mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8">
           <div className="glass-surface flex min-h-40 items-center justify-center rounded-2xl px-5 text-center">
             <p className="text-sm text-red-400">{eventError}</p>
           </div>
         </section>
       ) : isLoadingEvents ? (
-        <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
+        <section className="mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {[1, 2, 3].map((item) => (
               <div
@@ -176,7 +176,7 @@ export default function EventsPage() {
           {activeType === "gig" && (
             <>
               {/* Featured Events */}
-              <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
+              <section className="mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8">
                 <EventSectionHeader
                   eyebrow="Handpicked by DXM"
                   title="Featured Events"
@@ -187,7 +187,7 @@ export default function EventsPage() {
               </section>
 
               {/* Upcoming Events */}
-              <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
+              <section className="mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8">
                 <EventSectionHeader
                   eyebrow="What's Coming"
                   title="Upcoming Events"

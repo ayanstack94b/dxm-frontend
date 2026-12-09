@@ -7,7 +7,7 @@ export default function UpcomingTours({ tours = [] }) {
     if (!tours.length) return null;
 
     return (
-        <section className="w-full px-4 pb-20 sm:px-6 lg:px-10 xl:px-14">
+        <section className="mx-auto w-full max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8">
 
             <EventSectionHeader
                 eyebrow="What's Coming"
