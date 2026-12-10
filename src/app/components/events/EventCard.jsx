@@ -4,6 +4,7 @@
 import GlassCard from "../ui/GlassCard";
 
 export default function EventCard({
+    event,
     title,
     posterUrl,
     eventType,
@@ -15,7 +16,10 @@ export default function EventCard({
     ticketUrl,
     isFree,
     shareUrl,
+    onExploreTour,
 }) {
+    const isTour = eventType === "tour";
+
     const handleShare = async () => {
         const url = shareUrl || window.location.href;
 
@@ -77,7 +81,7 @@ export default function EventCard({
                         <div className="absolute inset-[10px] border border-white/[0.08]" />
 
                         <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-3">
-                            <span className="text-xs pt-5 font-bold tracking-[0.25em] text-white">
+                            <span className="pt-5 text-xs font-bold tracking-[0.25em] text-white">
                                 DXM INDIA
                             </span>
 
@@ -203,10 +207,18 @@ export default function EventCard({
                     </div>
                 </div>
 
-
-                {/* Full Width CTA */}
+                {/* CTA */}
                 <div className="mt-auto">
-                    {isFree ? (
+
+                    {isTour ? (
+                        <button
+                            type="button"
+                            onClick={() => onExploreTour?.(event)}
+                            className="main-cta shine flex w-full items-center justify-center gap-2 !py-3 text-xs"
+                        >
+                            Explore Tour ↗
+                        </button>
+                    ) : isFree ? (
                         <div className="flex w-full items-center justify-center rounded-full border border-[#8C2045]/50 bg-[#641B32]/25 py-3 text-xs font-bold uppercase tracking-widest text-white">
                             Free Entry
                         </div>
@@ -224,6 +236,7 @@ export default function EventCard({
                             Tickets Coming Soon
                         </div>
                     )}
+
                 </div>
             </div>
         </GlassCard>

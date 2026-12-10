@@ -7,64 +7,45 @@ export default function GlassCard({
     as: Component = "div",
 }) {
     const variants = {
-        default: "border-white/[0.16] bg-[#171016]/65",
-        featured: "border-[#A83B50]/40 bg-[#1C0B13]/65",
-        subtle: "border-white/[0.10] bg-[#171016]/55",
+        default: "border-white/[0.18]",
+        featured: "border-[#A83B50]/40",
+        subtle: "border-white/[0.10]",
     };
 
     return (
         <Component
             className={`
-                group relative isolate overflow-hidden rounded-2xl
+                relative isolate overflow-hidden rounded-2xl
                 border
+                bg-[#25252B]/60
+                shadow-[0_16px_45px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]
                 backdrop-blur-2xl
                 transition-all duration-300 ease-out
                 ${variants[variant] || variants.default}
-                ${hover ? "hover:-translate-y-1 hover:border-[#C2184B]/40" : ""}
+                ${hover ? "hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_20px_55px_rgba(0,0,0,0.55)]" : ""}
                 ${className}
             `}
             style={{
-                WebkitBackdropFilter: "blur(28px) saturate(160%)",
-                backdropFilter: "blur(28px) saturate(160%)",
+                WebkitBackdropFilter: "blur(30px) saturate(170%)",
+                backdropFilter: "blur(30px) saturate(170%)",
             }}
         >
-            {/* Smoky Ambient Background */}
+            {/* Smoky graphite atmosphere */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
             >
-                {/* Main Burgundy Smoke */}
-                <div
-                    className="absolute -left-16 -top-20 h-64 w-64 rounded-full opacity-40 blur-[65px]"
-                    style={{
-                        background: "radial-gradient(circle, #8C2045 0%, transparent 70%)",
-                    }}
-                />
+                <div className="absolute -left-16 -top-20 h-64 w-64 rounded-full bg-[#A8A8B8]/20 blur-[85px]" />
 
-                {/* Secondary Red Smoke */}
-                <div
-                    className="absolute -right-16 top-1/3 h-56 w-56 rounded-full opacity-25 blur-[70px]"
-                    style={{
-                        background: "radial-gradient(circle, #C2184B 0%, transparent 70%)",
-                    }}
-                />
+                <div className="absolute -right-20 top-1/4 h-64 w-64 rounded-full bg-[#70445B]/25 blur-[90px]" />
 
-                {/* Bottom Dark Smoke */}
-                <div
-                    className="absolute -bottom-20 left-1/4 h-56 w-64 rounded-full opacity-30 blur-[65px]"
-                    style={{
-                        background: "radial-gradient(circle, #542033 0%, transparent 70%)",
-                    }}
-                />
+                <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#8C2045]/15 blur-[90px]" />
 
-                {/* Frosted Surface Reflection */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.09] via-transparent to-white/[0.015]" />
+                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] via-transparent to-black/[0.18]" />
 
-                {/* Top Glass Highlight */}
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
             </div>
 
-            {/* Content */}
             <div className="relative z-10 flex h-full flex-col">
                 {children}
             </div>
