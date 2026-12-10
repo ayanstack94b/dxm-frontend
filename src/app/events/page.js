@@ -6,7 +6,7 @@ import EventHero from "../components/events/EventHero";
 import EventGrid from "../components/events/EventGrid";
 import EventTypeSelector from "../components/events/EventTypeSelector";
 import EventSectionHeader from "../components/events/EventSectionHeader";
-
+import PastEventsBanner from "../components/events/PastEventsBanner";
 import FeaturedTours from "../components/tours/FeaturedTours";
 import UpcomingTours from "../components/tours/UpcomingTours";
 import PastTours from "../components/tours/PastTours";
@@ -91,13 +91,36 @@ export default function EventsPage() {
     };
   }, [activeType]);
 
+
   // Separate featured, upcoming and past collections
   const { featuredItems, upcomingItems, pastItems } = useMemo(() => {
+    // Get today's date in the event timezone.
+    const dateParts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+
+    const dateValues = Object.fromEntries(
+      dateParts.map(({ type, value }) => [type, value]),
+    );
+
+    const today = `${dateValues.year}-${dateValues.month}-${dateValues.day}`;
+
+    // Determine whether an event has already happened.
+    const isPastEvent = (event) => {
+      if (event.type === "gig" && event.eventDate) {
+        return event.eventDate < today;
+      }
+
+      // Preserve existing classification for tours.
+      return Boolean(event.isPast);
+    };
+
     const featured = events.filter((event) => event.isFeatured);
-
-    const upcoming = events.filter((event) => !event.isPast);
-
-    const past = events.filter((event) => event.isPast);
+    const upcoming = events.filter((event) => !isPastEvent(event));
+    const past = events.filter(isPastEvent);
 
     return {
       featuredItems: featured,
@@ -196,17 +219,6 @@ export default function EventsPage() {
 
                 <EventGrid events={upcomingItems} />
               </section>
-
-              {/* Past Events */}
-              <section className="w-full px-4 pb-24 sm:px-6 lg:px-10 xl:px-14">
-                <EventSectionHeader
-                  eyebrow="From the Archives"
-                  title="Past Events"
-                  description="Revisit the gigs, festivals and moments that shaped the DXM underground scene."
-                />
-
-                <EventGrid events={pastItems} />
-              </section>
             </>
           )}
 
@@ -214,12 +226,14 @@ export default function EventsPage() {
           {activeType === "tour" && (
             <>
               <FeaturedTours tours={featuredItems} />
-
               <UpcomingTours tours={upcomingItems} />
-
-              <PastTours tours={pastItems} />
             </>
           )}
+
+          {/* Past Events Archive */}
+          <section className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-14">
+            <PastEventsBanner />
+          </section>
         </>
       )}
     </main>

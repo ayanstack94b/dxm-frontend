@@ -1,19 +1,18 @@
-
 "use client";
 
 import { useState, useCallback } from "react";
 import EventCard from "./EventCard";
-import TourDetailsModal from "../tours/TourDetailsModal";
+import EventDetailsModal from "./EventDetailsModal";
 
 export default function EventGrid({ events = [] }) {
-    const [selectedTour, setSelectedTour] = useState(null);
+    const [selectedEvent, setSelectedEvent] = useState(null);
 
-    const handleExploreTour = (tour) => {
-        setSelectedTour(tour);
-    };
+    const handleOpenModal = useCallback((event) => {
+        setSelectedEvent(event);
+    }, []);
 
     const handleCloseModal = useCallback(() => {
-        setSelectedTour(null);
+        setSelectedEvent(null);
     }, []);
 
     if (!events.length) {
@@ -54,16 +53,16 @@ export default function EventGrid({ events = [] }) {
                             locationLabel={event.venue?.city}
                             ticketUrl={event.ticketing?.url}
                             isFree={event.isFree}
-                            shareUrl={`${window.location.origin}/events/${event.slug}`}
-                            onExploreTour={handleExploreTour}
+                            shareUrl={`/events/${event.slug}`}
+                            onOpenDetails={handleOpenModal}
                         />
                     </div>
                 ))}
             </div>
 
-            {selectedTour && (
-                <TourDetailsModal
-                    tour={selectedTour}
+            {selectedEvent && (
+                <EventDetailsModal
+                    event={selectedEvent}
                     onClose={handleCloseModal}
                 />
             )}

@@ -15,7 +15,7 @@ export default function NotFound() {
                 </h1>
 
                 <p className="text-[#B8B3B5] leading-relaxed mb-8">
-                    We're working behind the scenes to bring this part of DXM India to life.
+                    We&apos;re working behind the scenes to bring this part of DXM India to life.
                     Give us a few days. The noise will return.
                 </p>
 

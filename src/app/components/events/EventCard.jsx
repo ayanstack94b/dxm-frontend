@@ -16,12 +16,16 @@ export default function EventCard({
     ticketUrl,
     isFree,
     shareUrl,
-    onExploreTour,
+    onOpenDetails,
 }) {
     const isTour = eventType === "tour";
 
-    const handleShare = async () => {
-        const url = shareUrl || window.location.href;
+    const handleShare = async (clickEvent) => {
+        clickEvent.stopPropagation();
+
+        const url = shareUrl
+            ? new URL(shareUrl, window.location.origin).toString()
+            : window.location.href;
 
         try {
             if (navigator.share) {
@@ -40,7 +44,24 @@ export default function EventCard({
         }
     };
 
+    const handleCardKeyDown = (keyboardEvent) => {
+        if (keyboardEvent.target !== keyboardEvent.currentTarget) return;
+
+        if (keyboardEvent.key === "Enter" || keyboardEvent.key === " ") {
+            keyboardEvent.preventDefault();
+            onOpenDetails?.(event);
+        }
+    };
+
     return (
+        <div
+            role="button"
+            tabIndex={0}
+            aria-label={`View details for ${title}`}
+            onClick={() => onOpenDetails?.(event)}
+            onKeyDown={handleCardKeyDown}
+            className="h-full cursor-pointer"
+        >
         <GlassCard
             variant="default"
             hover
@@ -211,26 +232,30 @@ export default function EventCard({
                 <div className="mt-auto">
 
                     {isTour ? (
-                        <button
-                            type="button"
-                            onClick={() => onExploreTour?.(event)}
-                            className="main-cta shine flex w-full items-center justify-center gap-2 !py-3 text-xs"
-                        >
-                            Explore Tour ↗
-                        </button>
+                            <button
+                                type="button"
+                                onClick={(clickEvent) => {
+                                    clickEvent.stopPropagation();
+                                    onOpenDetails?.(event);
+                                }}
+                                className="main-cta shine flex w-full items-center justify-center gap-2 !py-3 text-xs"
+                            >
+                                Explore Tour ↗
+                            </button>
                     ) : isFree ? (
                         <div className="flex w-full items-center justify-center rounded-full border border-[#8C2045]/50 bg-[#641B32]/25 py-3 text-xs font-bold uppercase tracking-widest text-white">
                             Free Entry
                         </div>
                     ) : ticketUrl ? (
-                        <a
-                            href={ticketUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="main-cta shine flex w-full items-center justify-center gap-2 !py-3 text-xs"
-                        >
-                            Get Tickets ↗
-                        </a>
+                                    <a
+                                        href={ticketUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(clickEvent) => clickEvent.stopPropagation()}
+                                        className="main-cta shine flex w-full items-center justify-center gap-2 !py-3 text-xs"
+                                    >
+                                        Get Tickets ↗
+                                    </a>
                     ) : (
                         <div className="flex w-full items-center justify-center rounded-full border border-white/10 bg-white/[0.04] py-3 text-xs font-semibold uppercase tracking-widest text-white/40">
                             Tickets Coming Soon
@@ -240,5 +265,6 @@ export default function EventCard({
                 </div>
             </div>
         </GlassCard>
+        </div>
     );
 }
