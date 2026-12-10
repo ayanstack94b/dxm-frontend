@@ -20,25 +20,28 @@ export default function EventGrid({ events = [] }) {
             max-lg:snap-x max-lg:snap-mandatory
             max-lg:pb-4
         ">
+
             {events.map((event) => (
                 <div
                     key={event._id || event.slug}
-                    className="
-                        w-[90%] shrink-0 snap-start
-                        lg:w-full
-                    "
+                    className="w-full"
                 >
                     <EventCard
                         title={event.title}
-                        posterUrl={event.poster?.url || event.posterUrl}
+                        posterUrl={event.poster?.url}
                         eventType={event.type}
-                        statusLabel={event.statusLabel}
-                        dateLabel={event.dateLabel}
-                        locationLabel={event.locationLabel}
-                        ticketUrl={event.ticketing?.url || event.ticketUrl}
+                        statusLabel={event.status}
+                        dateLabel={event.eventDate}
+                        timeLabel={event.eventTime}
+                        venueLabel={event.venue?.name}
+                        locationLabel={event.venue?.city}
+                        ticketUrl={event.ticketing?.url}
+                        isFree={event.isFree}
+                        shareUrl={`${window.location.origin}/events/${event.slug}`}
                     />
                 </div>
             ))}
+
         </div>
     );
 }

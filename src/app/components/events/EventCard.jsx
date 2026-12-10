@@ -10,8 +10,10 @@ export default function EventCard({
     statusLabel,
     dateLabel,
     timeLabel,
+    venueLabel,
     locationLabel,
     ticketUrl,
+    isFree,
     shareUrl,
 }) {
     const handleShare = async () => {
@@ -75,7 +77,7 @@ export default function EventCard({
                         <div className="absolute inset-[10px] border border-white/[0.08]" />
 
                         <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-3">
-                            <span className="text-xs font-bold tracking-[0.25em] text-white">
+                            <span className="text-xs pt-5 font-bold tracking-[0.25em] text-white">
                                 DXM INDIA
                             </span>
 
@@ -165,7 +167,7 @@ export default function EventCard({
                                 Date
                             </p>
                             <p className="text-xs font-medium text-white/90">
-                                {dateLabel || "Date TBA"}
+                                {dateLabel || "TBA"}
                             </p>
                         </div>
 
@@ -174,36 +176,51 @@ export default function EventCard({
                                 Time
                             </p>
                             <p className="text-xs font-medium text-white/90">
-                                {timeLabel || "Time TBA"}
+                                {timeLabel || "TBA"}
                             </p>
                         </div>
                     </div>
 
-                    {/* Venue */}
-                    <div className="border-l border-white/10 pl-3">
-                        <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                            Venue
-                        </p>
-                        <p className="text-xs font-medium leading-relaxed text-white/90">
-                            {locationLabel || "Location TBA"}
-                        </p>
+                    {/* Venue and Location */}
+                    <div className="space-y-3 border-l border-white/10 pl-3">
+                        <div>
+                            <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                                Venue
+                            </p>
+                            <p className="text-xs font-medium text-white/90">
+                                {venueLabel || "TBA"}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                                Location
+                            </p>
+                            <p className="text-xs font-medium text-white/90">
+                                {locationLabel || "TBA"}
+                            </p>
+                        </div>
                     </div>
                 </div>
 
+
                 {/* Full Width CTA */}
                 <div className="mt-auto">
-                    {ticketUrl ? (
+                    {isFree ? (
+                        <div className="flex w-full items-center justify-center rounded-full border border-[#8C2045]/50 bg-[#641B32]/25 py-3 text-xs font-bold uppercase tracking-widest text-white">
+                            Free Entry
+                        </div>
+                    ) : ticketUrl ? (
                         <a
                             href={ticketUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="main-cta shine flex w-full items-center justify-center gap-2 !py-3 text-xs"
                         >
-                            Get Tickets
-                            <span aria-hidden="true">↗</span>
+                            Get Tickets ↗
                         </a>
                     ) : (
-                        <div className="flex w-full cursor-not-allowed items-center justify-center rounded-full border border-white/10 bg-white/[0.04] py-3 text-xs font-semibold uppercase tracking-widest text-white/35">
+                        <div className="flex w-full items-center justify-center rounded-full border border-white/10 bg-white/[0.04] py-3 text-xs font-semibold uppercase tracking-widest text-white/40">
                             Tickets Coming Soon
                         </div>
                     )}
