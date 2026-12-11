@@ -21,7 +21,16 @@ export default function HomePageContent() {
        });
 
         const events = response.data || [];
-
+console.log(
+  "Homepage events:",
+  events.map((event) => ({
+    title: event.title,
+    type: event.type,
+    status: event.status,
+    isFeatured: event.isFeatured,
+    eventDate: event.eventDate,
+  })),
+);
         // Use Kolkata's current calendar date.
         const dateParts = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Asia/Kolkata",
@@ -36,18 +45,31 @@ export default function HomePageContent() {
 
         const today = `${dateValues.year}-${dateValues.month}-${dateValues.day}`;
 
-        const upcomingFeatured = events
-          .filter(
-            (event) =>
-              event.status === "published" &&
-              event.isFeatured === true &&
-              event.eventDate >= today,
-          )
-          .sort((a, b) => a.eventDate.localeCompare(b.eventDate));
-
-        if (isMounted) {
-          setFeaturedEvents(upcomingFeatured);
+    const upcomingFeatured = events
+      .filter((event) => {
+        if (event.status !== "published" || event.isFeatured !== true) {
+          return false;
         }
+
+        // Include featured tours (their dates are stored differently).
+        if (event.type === "tour") {
+          return true;
+        }
+
+        // Gigs are classified using eventDate.
+        return event.eventDate && event.eventDate >= today;
+      })
+      .sort((a, b) => {
+        // Show date-based gigs first, followed by tours.
+        if (a.type === "tour") return 1;
+        if (b.type === "tour") return -1;
+
+        return a.eventDate.localeCompare(b.eventDate);
+      });
+
+    if (isMounted) {
+      setFeaturedEvents(upcomingFeatured);
+    }
       } catch (error) {
         console.error("Homepage events fetch error:", error);
       }

@@ -77,21 +77,44 @@ export default function HomeEventsSection({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="glass-card relative grid grid-cols-1 gap-0 overflow-hidden rounded-2xl border border-white/10 md:grid-cols-[0.85fr_1.15fr]"
+        className="glass-card relative grid grid-cols-1 gap-0 overflow-hidden rounded-2xl border border-white/10 md:grid-cols-[minmax(280px,0.42fr)_minmax(0,1fr)]"
       >
-        {/* Event Poster */}
-        <div className="relative min-h-[380px] w-full bg-black/70 md:min-h-[480px]">
+        {/* Featured Event Poster */}
+        <div className="relative isolate flex min-h-[460px] items-center justify-center overflow-hidden bg-black px-5 py-8 sm:py-10 md:min-h-[500px] md:py-12">
           {featuredEvent.posterUrl ? (
-            <Image
-              src={featuredEvent.posterUrl}
-              alt={`${featuredEvent.title} event poster`}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain"
-            />
+            <>
+              {/* Blurred Background Poster */}
+              <div className="absolute inset-0 z-0">
+                <Image
+                  src={featuredEvent.posterUrl}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 42vw"
+                  className="scale-110 object-cover opacity-50 blur-2xl"
+                  aria-hidden="true"
+                />
+              </div>
+
+              {/* Dark Background Overlay */}
+              <div className="pointer-events-none absolute inset-0 z-[1] bg-black/55" />
+
+              {/* Ambient Gradient */}
+              <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-black/40 via-transparent to-black/50" />
+
+              {/* Original Vertical Poster */}
+              <div className="relative z-10 aspect-[3/4] w-full max-w-[300px] shrink-0 shadow-[0_15px_50px_rgba(0,0,0,0.65)]">
+                <Image
+                  src={featuredEvent.posterUrl}
+                  alt={`${featuredEvent.title} event poster`}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 80vw, 300px"
+                  className="object-contain"
+                />
+              </div>
+            </>
           ) : (
-            <div className="flex min-h-[320px] w-full items-center justify-center">
+            <div className="relative z-10 flex min-h-[320px] items-center justify-center">
               <span className="text-xs uppercase tracking-[0.3em] text-white/30">
                 Event Poster
               </span>
@@ -133,6 +156,7 @@ export default function HomeEventsSection({
             </p>
           )}
 
+          {/* Event CTA */}
           <div className="mt-9">
             <Link
               href={featuredEvent.href || eventsHref}
