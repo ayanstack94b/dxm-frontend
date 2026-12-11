@@ -1,6 +1,7 @@
 "use client";
-
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import EventDetailsModal from "../components/events/EventDetailsModal";
 
 import EventHero from "../components/events/EventHero";
 import EventGrid from "../components/events/EventGrid";
@@ -9,12 +10,18 @@ import EventSectionHeader from "../components/events/EventSectionHeader";
 import PastEventsBanner from "../components/events/PastEventsBanner";
 import FeaturedTours from "../components/tours/FeaturedTours";
 import UpcomingTours from "../components/tours/UpcomingTours";
-import PastTours from "../components/tours/PastTours";
+
 
 import { getBanners, getEvents } from "../../lib/events";
 
 export default function EventsPage() {
-  const [activeType, setActiveType] = useState("gig");
+
+const router = useRouter();
+const searchParams = useSearchParams();
+
+const requestedEventSlug = searchParams.get("event") || "";
+
+const [activeType, setActiveType] = useState("gig");
 
   const [banners, setBanners] = useState([]);
   const [events, setEvents] = useState([]);
@@ -24,6 +31,25 @@ export default function EventsPage() {
 
   const [bannerError, setBannerError] = useState("");
   const [eventError, setEventError] = useState("");
+
+
+
+const handleOpenEvent = useCallback(
+  (event) => {
+    if (!event?.slug) return;
+
+    router.push(`/events?event=${encodeURIComponent(event.slug)}`);
+  },
+  [router],
+);
+
+const handleCloseEvent = useCallback(() => {
+  router.replace("/events");
+}, [router]);
+
+
+
+
 
   // Fetch banners once
   useEffect(() => {
@@ -91,9 +117,8 @@ export default function EventsPage() {
     };
   }, [activeType]);
 
-
   // Separate featured, upcoming and past collections
-  const { featuredItems, upcomingItems, pastItems } = useMemo(() => {
+  const { featuredItems, upcomingItems } = useMemo(() => {
     // Get today's date in the event timezone.
     const dateParts = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
@@ -128,6 +153,11 @@ export default function EventsPage() {
       pastItems: past,
     };
   }, [events]);
+
+  
+const selectedEvent = events.find((event) => event.slug === requestedEventSlug);
+
+
 
   return (
     <main className="min-h-screen">
@@ -206,7 +236,10 @@ export default function EventsPage() {
                   description="Explore the gigs and underground events we're putting in the spotlight."
                 />
 
-                <EventGrid events={featuredItems} />
+                <EventGrid
+                  events={featuredItems}
+                  onOpenDetails={handleOpenEvent}
+                />
               </section>
 
               {/* Upcoming Events */}
@@ -217,7 +250,10 @@ export default function EventsPage() {
                   description="Find your next live experience. Discover upcoming gigs, festivals and underground gatherings."
                 />
 
-                <EventGrid events={upcomingItems} />
+                <EventGrid
+                  events={upcomingItems}
+                  onOpenDetails={handleOpenEvent}
+                />
               </section>
             </>
           )}
@@ -235,6 +271,9 @@ export default function EventsPage() {
             <PastEventsBanner />
           </section>
         </>
+      )}
+      {selectedEvent && (
+        <EventDetailsModal event={selectedEvent} onClose={handleCloseEvent} />
       )}
     </main>
   );
