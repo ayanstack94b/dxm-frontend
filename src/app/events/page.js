@@ -15,13 +15,13 @@ import UpcomingTours from "../components/tours/UpcomingTours";
 import { getBanners, getEvents } from "../../lib/events";
 
 export default function EventsPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-const router = useRouter();
-const searchParams = useSearchParams();
+  const requestedEventSlug = searchParams.get("event") || "";
+  const requestedType = searchParams.get("type");
 
-const requestedEventSlug = searchParams.get("event") || "";
-
-const [activeType, setActiveType] = useState("gig");
+  const activeType = requestedType === "tour" ? "tour" : "gig";
 
   const [banners, setBanners] = useState([]);
   const [events, setEvents] = useState([]);
@@ -32,24 +32,31 @@ const [activeType, setActiveType] = useState("gig");
   const [bannerError, setBannerError] = useState("");
   const [eventError, setEventError] = useState("");
 
+  const handleOpenEvent = useCallback(
+    (event) => {
+      if (!event?.slug) return;
 
+      router.push(`/events?event=${encodeURIComponent(event.slug)}`);
+    },
+    [router],
+  );
 
-const handleOpenEvent = useCallback(
-  (event) => {
-    if (!event?.slug) return;
+  const handleCloseEvent = useCallback(() => {
+    router.replace(`/events?type=${activeType}`);
+  }, [router, activeType]);
 
-    router.push(`/events?event=${encodeURIComponent(event.slug)}`);
-  },
-  [router],
-);
+  // ADD IT HERE
+  const handleTypeChange = useCallback(
+    (type) => {
+      const url = new URL(window.location.href);
 
-const handleCloseEvent = useCallback(() => {
-  router.replace("/events");
-}, [router]);
+      url.searchParams.set("type", type);
+      url.searchParams.delete("event");
 
-
-
-
+      router.push(`${url.pathname}${url.search}`);
+    },
+    [router],
+  );
 
   // Fetch banners once
   useEffect(() => {
@@ -154,10 +161,9 @@ const handleCloseEvent = useCallback(() => {
     };
   }, [events]);
 
-  
-const selectedEvent = events.find((event) => event.slug === requestedEventSlug);
-
-
+  const selectedEvent = events.find(
+    (event) => event.slug === requestedEventSlug,
+  );
 
   return (
     <main className="min-h-screen">
@@ -202,7 +208,10 @@ const selectedEvent = events.find((event) => event.slug === requestedEventSlug);
 
       {/* Events / Tours Selector */}
       <section className="w-full px-4 pt-12 pb-16 sm:px-6 lg:px-10 xl:px-14">
-        <EventTypeSelector activeType={activeType} onChange={setActiveType} />
+        <EventTypeSelector
+          activeType={activeType}
+          onChange={handleTypeChange}
+        />
       </section>
 
       {/* Loading and Error State */}
@@ -261,8 +270,15 @@ const selectedEvent = events.find((event) => event.slug === requestedEventSlug);
           {/* TOURS COLLECTIONS */}
           {activeType === "tour" && (
             <>
-              <FeaturedTours tours={featuredItems} />
-              <UpcomingTours tours={upcomingItems} />
+              <FeaturedTours
+                tours={featuredItems}
+                onOpenDetails={handleOpenEvent}
+              />
+
+              <UpcomingTours
+                tours={upcomingItems}
+                onOpenDetails={handleOpenEvent}
+              />
             </>
           )}
 

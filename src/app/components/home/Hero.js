@@ -7,7 +7,7 @@ import HeroEventCarousel from "./HeroEventCarousel";
 
 export default function Hero({
   videoSrc = "/videos/dxm-hero.mp4",
-  posterSrc = "/images/dxm-hero-poster.jpg",
+  // posterSrc = "/images/dxm-hero-poster.jpg",
   headline = "THE UNDERGROUND HAS A HOME.",
   description = "Bringing together underground metal culture, independent artists and live music experiences across India.",
 }) {
@@ -83,7 +83,7 @@ export default function Hero({
         <video
           className="h-full w-full object-cover object-center"
           src={videoSrc}
-          poster={posterSrc}
+          // poster={posterSrc}
           autoPlay
           muted
           loop
@@ -93,12 +93,11 @@ export default function Hero({
       </div>
 
       {/* Dark overlays */}
-      <div className="absolute inset-0 -z-20 bg-black/55" />
+      {/* <div className="absolute inset-0 -z-20 bg-black/55" />
 
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/65 to-black/15" />
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
-
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-transparent to-black/30" /> */}
       {/* Main hero content */}
       <div className="w-full px-5 pb-8 pt-16 sm:px-8 md:px-12 lg:px-16 lg:py-24 xl:px-20">
         <motion.div
@@ -144,7 +143,6 @@ export default function Hero({
           </div>
         </motion.div>
       </div>
-
       {/* Backend-powered featured events */}
       <HeroEventCarousel events={featuredEvents} />
     </section>

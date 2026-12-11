@@ -2,7 +2,10 @@
 import EventSectionHeader from "../events/EventSectionHeader";
 import EventGrid from "../events/EventGrid";
 
-export default function UpcomingTours({ tours = [] }) {
+export default function UpcomingTours({
+    tours = [],
+    onOpenDetails,
+}) {
     // Hide the entire section when no upcoming tours exist.
     if (!tours.length) return null;
 
@@ -15,7 +18,10 @@ export default function UpcomingTours({ tours = [] }) {
                 description="Follow the next journeys across the underground metal scene."
             />
 
-            <EventGrid events={tours} />
+            <EventGrid
+                events={tours}
+                onOpenDetails={onOpenDetails}
+            />
 
         </section>
     );

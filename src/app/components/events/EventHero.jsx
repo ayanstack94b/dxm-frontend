@@ -7,12 +7,18 @@ import {
     FiArrowRight,
     FiArrowUpRight,
 } from "react-icons/fi";
+import Image from "next/image";
+
 
 export default function EventHero({ slides = [] }) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
+    const [loadedImages, setLoadedImages] = useState({});
 
     const totalSlides = slides.length;
+
+    const safeActiveIndex = totalSlides ? activeIndex % totalSlides : 0;
+    const activeSlide = slides[safeActiveIndex];
 
     const nextSlide = () => {
         setActiveIndex((current) => (current + 1) % totalSlides);
@@ -34,13 +40,11 @@ export default function EventHero({ slides = [] }) {
         return () => clearInterval(interval);
     }, [totalSlides, isPaused]);
 
-
     if (!totalSlides) return null;
 
-    const safeActiveIndex =
-        totalSlides > 0 ? activeIndex % totalSlides : 0;
-
-    const activeSlide = slides[safeActiveIndex];
+    const activeImageLoaded = Boolean(
+        loadedImages[activeSlide._id || activeSlide.image?.url]
+    );
 
     return (
         <section
@@ -49,28 +53,56 @@ export default function EventHero({ slides = [] }) {
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
         >
-           <div className="relative min-h-[450px] sm:min-h-[560px] lg:min-h-[680px] xl:min-h-[760px]">
-                {/* Banner images */}
-                {slides.map((slide, index) => (
-                    <img
-                        key={slide._id}
-                        src={slide.image?.url}
-                        alt={slide.title || "DXM featured event banner"}
-                        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 
-                            ${index === safeActiveIndex ? "opacity-100" : "opacity-0"
-                            }`}
-                        loading={index === 0 ? "eager" : "lazy"}
-                        aria-hidden={index !== activeIndex}
-                    />
-                ))}
+            <div className="relative min-h-[450px] sm:min-h-[560px] lg:min-h-[680px] xl:min-h-[760px]">
 
+                {/* Loading fallback */}
+                {!activeImageLoaded && (
+                    <div className="absolute inset-0 z-[1] flex items-center justify-center bg-[#090909]">
+                        <Image
+                            src="/images/dxm-logo.png"
+                            alt="DXM India"
+                            width={240}
+                            height={240}
+                            priority
+                            className="dxm-logo-float h-40 w-40 object-contain sm:h-52 sm:w-52 lg:h-60 lg:w-60"
+                        />
+                    </div>
+                )}
+
+                {/* Banner images */}
+                {slides.map((slide, index) => {
+                    const imageKey = slide._id || slide.image?.url;
+
+                    return (
+                        <Image
+                            key={imageKey || index}
+                            src={slide.image?.url}
+                            alt={slide.title || "DXM featured event banner"}
+                            fill
+                            sizes="100vw"
+                            onLoad={() => {
+                                setLoadedImages((current) => ({
+                                    ...current,
+                                    [imageKey]: true,
+                                }));
+                            }}
+                            className={`object-cover transition-opacity duration-1000 ${index === safeActiveIndex
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                }`}
+                            loading={index === safeActiveIndex ? "eager" : "lazy"}
+                            fetchPriority={index === safeActiveIndex ? "high" : "auto"}
+                            aria-hidden={index !== safeActiveIndex}
+                        />
+                    );
+                })}
                 {/* Image overlays */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/10" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+                <div className="absolute inset-0 z-[2] bg-gradient-to-r from-black/90 via-black/55 to-black/10" />
+                <div className="absolute inset-0 z-[2] bg-gradient-to-t from-black/80 via-transparent to-black/20" />
 
                 {/* Banner content */}
                 <div
-                    className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 lg:p-14"
+                    className="absolute inset-0 z-[3] flex flex-col justify-end p-6 sm:p-10 lg:p-14"
                     aria-live="polite"
                 >
                     {activeSlide.eyebrow && (
@@ -127,14 +159,18 @@ export default function EventHero({ slides = [] }) {
                         <div className="absolute bottom-6 right-6 z-10 flex items-center gap-2 sm:bottom-10 sm:right-10">
                             {slides.map((slide, index) => (
                                 <button
-                                    key={slide._id}
+                                    key={slide._id || index}
                                     type="button"
                                     onClick={() => setActiveIndex(index)}
                                     aria-label={`Go to banner ${index + 1}`}
-                                    aria-current={index === activeIndex ? "true" : undefined}
+                                    aria-current={
+                                        index === safeActiveIndex
+                                            ? "true"
+                                            : undefined
+                                    }
                                     className={`h-1.5 rounded-full transition-all duration-300 ${index === safeActiveIndex
-                                        ? "w-8 bg-[#C2184B]"
-                                        : "w-3 bg-white/50 hover:bg-white"
+                                            ? "w-8 bg-[#C2184B]"
+                                            : "w-3 bg-white/50 hover:bg-white"
                                         }`}
                                 />
                             ))}

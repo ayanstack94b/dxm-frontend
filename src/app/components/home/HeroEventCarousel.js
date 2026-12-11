@@ -95,7 +95,11 @@ export default function HeroEventCarousel({ events = [] }) {
   const handleOpenEvent = (event) => {
     if (!event?.slug) return;
 
-    router.push(`/events?event=${encodeURIComponent(event.slug)}`);
+    const eventType = event.type === "tour" ? "tour" : "gig";
+
+    router.push(
+      `/events?type=${eventType}&event=${encodeURIComponent(event.slug)}`,
+    );
   };
 
   // Keep indicators synchronized with manual touch scrolling.
@@ -171,7 +175,20 @@ export default function HeroEventCarousel({ events = [] }) {
                   handleOpenEvent(event);
                 }
               }}
-              className="glass-card group relative shrink-0 cursor-pointer snap-start w-[90%] min-w-[90%] lg:w-[71.4%] lg:min-w-[71.4%] overflow-hidden rounded-xl border border-white/20 bg-white/[0.07] shadow-[0_10px_35px_rgba(0,0,0,0.2)] backdrop-blur-2xl"
+              className="
+  group relative shrink-0 snap-start
+  w-[90%] min-w-[90%]
+  h-[100px] min-h-[105px]
+  lg:w-[71.4%] lg:min-w-[71.4%]
+  lg:h-auto lg:min-h-[460px]
+  cursor-pointer overflow-hidden rounded-xl
+  border border-white/25
+  bg-transparent
+  backdrop-blur-0
+  shadow-[0_8px_40px_rgba(0,0,0,0.12)]
+  transition-all duration-500
+  hover:border-white/40
+"
             >
               {/* Desktop poster */}
               <button
@@ -202,9 +219,17 @@ export default function HeroEventCarousel({ events = [] }) {
                 />
 
                 {/* Desktop details */}
-                <div className="px-3.5 py-3">
+                <div
+                  className="
+    relative z-10
+    border-t border-white/10
+    bg-transparent
+    backdrop-blur-md
+    px-3.5 py-7
+  "
+                >
                   <div className="flex items-center justify-between">
-                    <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-white/55">
+                    <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-white">
                       Featured Event
                     </span>
 
@@ -226,7 +251,6 @@ export default function HeroEventCarousel({ events = [] }) {
               {/* Mobile horizontal card */}
               <button
                 type="button"
-                // onClick={() => handleCardClick(index)}
                 aria-label={`Show next featured event after ${event.title}`}
                 className="
                                     flex w-full cursor-pointer items-center
@@ -269,7 +293,7 @@ export default function HeroEventCarousel({ events = [] }) {
               </button>
 
               {/* Event CTA */}
-              <a
+              {/* <a
                 href="/events"
                 className="
                                     flex min-h-8 items-center justify-between
@@ -290,7 +314,7 @@ export default function HeroEventCarousel({ events = [] }) {
                                         group-hover:-translate-y-0.5
                                     "
                 />
-              </a>
+              </a> */}
             </article>
           );
         })}

@@ -1,7 +1,7 @@
 
 @import "tailwindcss";
 
-/* Global variables */
+/* ===================================Global variables */
 
 :root {
   color-scheme: dark;
@@ -52,7 +52,7 @@
   --button-radius: 8px;
   --button-transition: 250ms ease;
 
-    /* Glassmorphism system */
+    /*==================================== Glassmorphism system */
 
   --glass-bg: rgba(20, 17, 19, 0.65);
   --glass-bg-hover: rgba(32, 24, 28, 0.78);
@@ -71,7 +71,7 @@
 
 }
 
-/* Global reset */
+/* =========================================Global reset */
 
 * {
   box-sizing: border-box;
@@ -119,7 +119,32 @@ button {
   cursor: pointer;
 }
 
-/* Main CTA */
+/*============================================= Banner image loading fallback */
+
+@keyframes dxm-logo-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.dxm-logo-float {
+    animation: dxm-logo-float 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dxm-logo-float {
+        animation: none;
+    }
+}
+
+
+
+/*====================================== Main CTA =======================================*/
 
 .main-cta {
   position: relative;
