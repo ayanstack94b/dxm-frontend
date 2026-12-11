@@ -1,54 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 import HeroEventCarousel from "./HeroEventCarousel";
 
 export default function Hero({
+  featuredEvents = [],
   videoSrc = "/videos/dxm-hero.mp4",
   // posterSrc = "/images/dxm-hero-poster.jpg",
   headline = "THE UNDERGROUND HAS A HOME.",
   description = "Bringing together underground metal culture, independent artists and live music experiences across India.",
 }) {
-  const [featuredEvents, setFeaturedEvents] = useState([]);
-
   const shouldReduceMotion = useReducedMotion();
 
-  // Fetch published events and keep only admin-selected featured events.
-  useEffect(() => {
-    const fetchFeaturedEvents = async () => {
-      try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-        if (!apiUrl) {
-          throw new Error("NEXT_PUBLIC_API_URL is not configured.");
-        }
-
-        const response = await fetch(`${apiUrl}/events?limit=100`, {
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch events.");
-        }
-
-        const result = await response.json();
-
-        const events = result.data || [];
-
-        const featured = events.filter(
-          (event) => event.status === "published" && event.isFeatured === true,
-        );
-
-        setFeaturedEvents(featured);
-      } catch (error) {
-        console.error("Featured events fetch error:", error);
-      }
-    };
-
-    fetchFeaturedEvents();
-  }, []);
 
   const contentVariants = {
     hidden: {
