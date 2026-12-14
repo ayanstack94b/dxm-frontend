@@ -160,7 +160,7 @@ export default function HomeEventsSection({
           <div className="mt-9">
             <Link
               href={featuredEvent.href || eventsHref}
-              className="main-cta inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white"
+              className="main-cta shine inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white"
             >
               Explore Event
               <span aria-hidden="true">↗</span>

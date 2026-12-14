@@ -8,11 +8,11 @@ export default function BrandSection() {
 
             {/* DXM Logo */}
             <Image
-                src="/images/dxm-logo.png"
+                src="/images/dxm-logo.tiff"
                 alt="DXM India - Diabolus Ex Machina"
-                width={180}
-                height={80}
-                className="h-auto w-40 object-contain"
+                width={80}
+                height={40}
+                className="h-auto object-contain"
                 priority={false}
             />
 

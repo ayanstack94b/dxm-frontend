@@ -3,14 +3,15 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import {FiMenu,FiX,FiArrowUpRight} from "react-icons/fi";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 
 const navigationLinks = [
     { label: "Home", href: "/" },
     { label: "Events", href: "/events" },
-    { label: "About DXM", href: "/about" },
+    { label: "About DXM", href: "/aboutus" },
     { label: "Bands / Artists", href: "/artists" },
     { label: "Contact", href: "/contact" },
 ];
@@ -84,27 +85,38 @@ export default function Navbar() {
 
             <header
                 className={`glass-nav sticky top-0 z-50 w-full transition-all duration-500 ease-in-out ${isVisible
-                        ? "translate-y-0"
-                        : "-translate-y-full"
+                    ? "translate-y-0"
+                    : "-translate-y-full"
                     } ${scrolled ? "shadow-lg" : ""}`}
             >
                 <nav
                     className="flex h-20 w-full items-center justify-between px-5 sm:px-8 lg:px-10"
                     aria-label="Main navigation"
                 >
-                    {/* Logo */}
 
+                    {/* Logo */}
                     <Link
                         href="/"
-                        className="flex shrink-0 flex-col leading-none text-white"
+                        className="flex shrink-0 items-center gap-3"
                         aria-label="DXM India homepage"
                     >
-                        <span className="text-3xl font-black tracking-tighter">
-                            DXM
-                        </span>
+                        <Image
+                            src="/images/dxm-logo.png"
+                            alt="DXM emblem"
+                            width={56}
+                            height={56}
+                            priority
+                            className="size-12 object-contain rounded-full"
+                        />
 
-                        <span className="mt-1 text-[9px] font-semibold tracking-[0.45em] text-neutral-400">
-                            INDIA
+                        <span className="flex flex-col leading-none text-white">
+                            <span className="text-3xl font-black tracking-tighter">
+                                DXM
+                            </span>
+
+                            <span className="mt-1 text-[9px] font-semibold tracking-[0.45em] text-neutral-400">
+                                INDIA
+                            </span>
                         </span>
                     </Link>
 
@@ -120,8 +132,8 @@ export default function Navbar() {
                                     href={link.href}
                                     aria-current={isActive ? "page" : undefined}
                                     className={`relative py-2 text-sm font-medium transition-colors duration-200 ${isActive
-                                            ? "text-white"
-                                            : "text-neutral-300 hover:text-white"
+                                        ? "text-white"
+                                        : "text-neutral-300 hover:text-white"
                                         }`}
                                 >
                                     {link.label}
@@ -168,8 +180,8 @@ export default function Navbar() {
 
             <div
                 className={`fixed inset-0 z-60 lg:hidden ${menuOpen
-                        ? "visible"
-                        : "invisible pointer-events-none"
+                    ? "visible"
+                    : "invisible pointer-events-none"
                     }`}
                 aria-hidden={!menuOpen}
             >
@@ -179,8 +191,8 @@ export default function Navbar() {
                     type="button"
                     onClick={closeMenu}
                     className={`absolute inset-0 h-full w-full bg-black/10 backdrop-blur-sm transition-opacity duration-300 ${menuOpen
-                            ? "opacity-100"
-                            : "opacity-0"
+                        ? "opacity-100"
+                        : "opacity-0"
                         }`}
                     aria-label="Close navigation menu"
                     tabIndex={menuOpen ? 0 : -1}
@@ -195,8 +207,8 @@ export default function Navbar() {
                     aria-label="Mobile navigation"
                     inert={!menuOpen}
                     className={`absolute right-10 top-10 flex h-dvh w-[85%] max-w-90 flex-col overflow-y-auto border-l border-white/10 bg-neutral-950 p-6 shadow-2xl transition-transform duration-300 ease-out sm:p-7 ${menuOpen
-                            ? "translate-x-0"
-                            : "translate-x-full"
+                        ? "translate-x-0"
+                        : "translate-x-full"
                         }`}
                 >
                     {/* Drawer Header */}

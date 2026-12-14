@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import GlassCard from "../ui/GlassCard";
 
 export default function EventCard({
@@ -71,12 +72,14 @@ export default function EventCard({
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#090909]">
 
                 {posterUrl ? (
-                    <img
-                        src={posterUrl}
-                        alt={`${title} event poster`}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
+                        <Image
+                            src={posterUrl}
+                            alt={`${title} event poster`}
+                            width={600}
+                            height={800}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
                 ) : (
                     <div className="relative flex h-full flex-col justify-between overflow-hidden bg-[#100A0D] p-5 sm:p-7">
 

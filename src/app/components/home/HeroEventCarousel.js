@@ -219,15 +219,7 @@ export default function HeroEventCarousel({ events = [] }) {
                 />
 
                 {/* Desktop details */}
-                <div
-                  className="
-    relative z-10
-    border-t border-white/10
-    bg-transparent
-    backdrop-blur-md
-    px-3.5 py-7
-  "
-                >
+                <div className="relative z-10 border-t border-white/10 bg-transparent backdrop-blur-lg px-3.5 py-7 ">
                   <div className="flex items-center justify-between">
                     <span className="text-[8px] font-semibold uppercase tracking-[0.22em] text-white">
                       Featured Event
@@ -252,10 +244,7 @@ export default function HeroEventCarousel({ events = [] }) {
               <button
                 type="button"
                 aria-label={`Show next featured event after ${event.title}`}
-                className="
-                                    flex w-full cursor-pointer items-center
-                                    gap-3 p-2.5 text-left lg:hidden
-                                "
+                className="flex w-full bg-transparent backdrop-blur-md cursor-pointer items-center gap-3 p-2.5 text-left lg:hidden "
               >
                 <div
                   role={posterUrl ? "img" : undefined}

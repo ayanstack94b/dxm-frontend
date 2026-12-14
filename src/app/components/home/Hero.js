@@ -13,8 +13,6 @@ export default function Hero({
 }) {
   const shouldReduceMotion = useReducedMotion();
 
-
-
   const contentVariants = {
     hidden: {
       opacity: 0,
@@ -41,9 +39,9 @@ export default function Hero({
   return (
     <section
       aria-label="DXM India introduction"
-      className="relative isolate flex min-h-[720px] w-full max-w-none flex-col items-center justify-center overflow-hidden bg-black text-white sm:min-h-[760px] lg:min-h-[820px] lg:h-[calc(100svh-80px)] lg:max-h-[1000px]"
+      className="relative isolate flex min-h-[720px] w-full max-w-none flex-col items-center justify-center overflow-hidden bg-[#090909] text-white sm:min-h-[760px] lg:min-h-[820px] lg:h-[calc(100svh-80px)] lg:max-h-[1000px]"
     >
-      {/* Background video */}
+      {/*-------------------------------------------------------- Background video */}
       <div className="absolute inset-0 -z-30">
         <video
           className="h-full w-full object-cover object-center"
@@ -57,12 +55,23 @@ export default function Hero({
         />
       </div>
 
-      {/* Dark overlays */}
+      {/* ===========================================Dark overlays  */}
+
       {/* <div className="absolute inset-0 -z-20 bg-black/55" />
 
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/65 to-black/15" />
 
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-transparent to-black/30" /> */}
+
+      {/*--------------- Bottom video fade into next section -----------------*/}
+
+      <div
+        aria-hidden="true"
+        className=" pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[280px] bg-gradient-to-b from-transparent via-[#090909]/70 to-[#090909] "
+      />
+
+      {/* ================================================================== */}
+
       {/* Main hero content */}
       <div className="w-full px-5 pb-8 pt-16 sm:px-8 md:px-12 lg:px-16 lg:py-24 xl:px-20">
         <motion.div
@@ -96,7 +105,7 @@ export default function Hero({
             </a>
 
             <a
-              href="/about"
+              href="/aboutus"
               className="group secondary-btn inline-flex min-h-12 items-center justify-center gap-3 border border-white/40 px-7 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
             >
               About DXM

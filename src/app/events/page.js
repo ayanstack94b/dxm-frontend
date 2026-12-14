@@ -32,14 +32,16 @@ export default function EventsPage() {
   const [bannerError, setBannerError] = useState("");
   const [eventError, setEventError] = useState("");
 
-  const handleOpenEvent = useCallback(
-    (event) => {
-      if (!event?.slug) return;
+const handleOpenEvent = useCallback(
+  (event) => {
+    if (!event?.slug) return;
 
-      router.push(`/events?event=${encodeURIComponent(event.slug)}`);
-    },
-    [router],
-  );
+    router.push(
+      `/events?type=${activeType}&event=${encodeURIComponent(event.slug)}`,
+    );
+  },
+  [router, activeType],
+);
 
   const handleCloseEvent = useCallback(() => {
     router.replace(`/events?type=${activeType}`);

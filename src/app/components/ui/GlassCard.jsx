@@ -15,16 +15,16 @@ export default function GlassCard({
     return (
         <Component
             className={`
-                relative isolate overflow-hidden rounded-2xl
-                border
-                bg-[#25252B]/60
-                shadow-[0_16px_45px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]
-                backdrop-blur-2xl
-                transition-all duration-300 ease-out
-                ${variants[variant] || variants.default}
-                ${hover ? "hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_20px_55px_rgba(0,0,0,0.55)]" : ""}
-                ${className}
-            `}
+                        relative isolate overflow-hidden rounded-2xl
+                        border
+                        bg-transparent
+                        shadow-[0_16px_45px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]
+                        backdrop-blur-2xl
+                        transition-all duration-300 ease-out
+                        ${variants[variant] || variants.default}
+                        ${hover ? "hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_20px_55px_rgba(0,0,0,0.55)]" : ""}
+                        ${className}
+                        `}
             style={{
                 WebkitBackdropFilter: "blur(30px) saturate(170%)",
                 backdropFilter: "blur(30px) saturate(170%)",
