@@ -1,7 +1,7 @@
 
 export default function GalleryHero() {
     return (
-        <section className="w-full px-4 pt-24 sm:px-6 sm:pt-28 lg:px-10 lg:pt-32">
+        <section className="w-full px-4 pt-3 sm:px-6 sm:pt-4 lg:px-10 lg:pt-5">
             <div className="relative w-full">
 
                 {/* Hero Banner */}
