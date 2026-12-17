@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FiArrowUpRight } from "react-icons/fi";
 import { useReducedMotion } from "framer-motion";
 
 export default function HeroEventCarousel({ events = [] }) {

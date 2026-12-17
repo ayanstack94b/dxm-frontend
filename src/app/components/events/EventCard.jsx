@@ -199,21 +199,23 @@ export default function EventCard({
                             </p>
                         </div>
 
-                        <div>
-                            <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                                Time
-                            </p>
-                            <p className="text-xs font-medium text-white/90">
-                                {timeLabel || "TBA"}
-                            </p>
-                        </div>
+                            {!isTour && (
+                                <div>
+                                    <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                                        Time
+                                    </p>
+                                    <p className="text-xs font-medium text-white/90">
+                                        {timeLabel || "TBA"}
+                                    </p>
+                                </div>
+                            )}
                     </div>
 
                     {/* Venue and Location */}
                     <div className="space-y-3 border-l border-white/10 pl-3">
                         <div>
                             <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                                Venue
+                                    {isTour ? "Stops" : "Venue"}
                             </p>
                             <p className="text-xs font-medium text-white/90">
                                 {venueLabel || "TBA"}
@@ -222,7 +224,7 @@ export default function EventCard({
 
                         <div>
                             <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                                Location
+                                    {isTour ? "Cities" : "Location"}
                             </p>
                             <p className="text-xs font-medium text-white/90">
                                 {locationLabel || "TBA"}

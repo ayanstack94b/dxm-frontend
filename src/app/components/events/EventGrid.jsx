@@ -3,6 +3,45 @@
 
 import EventCard from "./EventCard";
 
+
+
+function formatTourDate(date) {
+    if (!date) return "";
+
+    return new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Kolkata",
+    });
+}
+
+function getTourDateRange(stops = []) {
+    const dates = stops
+        .map((stop) => stop.date)
+        .filter(Boolean);
+
+    if (!dates.length) return "";
+
+    const firstDate = formatTourDate(dates[0]);
+    const lastDate = formatTourDate(dates[dates.length - 1]);
+
+    return dates.length > 1
+        ? `${firstDate} – ${lastDate}`
+        : firstDate;
+}
+
+function formatGigTime(dateTime) {
+    if (!dateTime) return "";
+
+    return new Date(dateTime).toLocaleTimeString("en-IN", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+    });
+}
+
 export default function EventGrid({
     events = [],
     onOpenDetails,
@@ -38,10 +77,26 @@ export default function EventGrid({
                         posterUrl={event.poster?.url}
                         eventType={event.type}
                         statusLabel={event.status}
-                        dateLabel={event.eventDate}
-                        timeLabel={event.eventTime}
-                        venueLabel={event.venue?.name}
-                        locationLabel={event.venue?.city}
+                        dateLabel={
+                            event.type === "tour"
+                                ? getTourDateRange(event.stops)
+                                : event.eventDate
+                        }
+                        timeLabel={
+                            event.type === "tour"
+                                ? ""
+                                : formatGigTime(event.startDateTime)
+                        }
+                        venueLabel={
+                            event.type === "tour"
+                                ? `${event.stops?.length || 0} tour stops`
+                                : event.venue?.name
+                        }
+                        locationLabel={
+                            event.type === "tour"
+                                ? [...new Set(event.stops?.map((stop) => stop.city).filter(Boolean))].join(", ")
+                                : event.venue?.city
+                        }
                         ticketUrl={event.ticketing?.url}
                         isFree={event.isFree}
                         shareUrl={`/events/${event.slug}`}

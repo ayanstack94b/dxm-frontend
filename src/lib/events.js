@@ -1,8 +1,8 @@
 import api from "./api";
 
-// Fetch published promotional banners
-export const getBanners = async () => {
-  const response = await api("/banners");
+// Fetch published promotional banners by category
+export const getBanners = async (category = "events") => {
+  const response = await api(`/banners?category=${category}`);
 
   return (response.banners || [])
     .filter((banner) => banner.status === "published")
