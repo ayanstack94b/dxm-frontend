@@ -6,6 +6,8 @@ import HomeEventsSection from "./HomeEventsSection";
 
 import { getEvents } from "../../../lib/events";
 import HomeAboutBanner from "./HomeAboutBanner";
+import HomeEventGallery from "./HomeEventGallery";
+import BandsShowcase from "./BandsShowcase";
 
 
 export default function HomePageContent() {
@@ -110,6 +112,9 @@ console.log(
       />
 
       <HomeAboutBanner />
+      <HomeEventGallery />
+      <BandsShowcase />
+
     </main>
   );
 }

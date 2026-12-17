@@ -1,0 +1,72 @@
+[
+    {
+        "id": "band-1",
+        "name": "Disquietude Vengeance",
+        "logo": "/images/bands/band-one.png",
+        "url": null,
+        "order": 1
+    },
+    {
+        "id": "band-2",
+        "name": "Band Two",
+        "logo": "/images/bands/band-two.png",
+        "url": null,
+        "order": 2
+    },
+    {
+        "id": "band-3",
+        "name": "Band Three",
+        "logo": "/images/bands/band-three.png",
+        "url": null,
+        "order": 3
+    },
+    {
+        "id": "band-4",
+        "name": "Band Four",
+        "logo": "/images/bands/band-four.png",
+        "url": null,
+        "order": 4
+    },
+    {
+        "id": "band-5",
+        "name": "Band Five",
+        "logo": "/images/bands/band-five.png",
+        "url": null,
+        "order": 5
+    },
+    {
+        "id": "band-6",
+        "name": "Band Six",
+        "logo": "/images/bands/band-six.png",
+        "url": null,
+        "order": 6
+    },
+    {
+        "id": "band-7",
+        "name": "Band Seven",
+        "logo": "/images/bands/band-seven.png",
+        "url": null,
+        "order": 7
+    },
+    {
+        "id": "band-8",
+        "name": "Band Eight",
+        "logo": "/images/bands/band-eight.png",
+        "url": null,
+        "order": 8
+    },
+    {
+        "id": "band-9",
+        "name": "Band Nine",
+        "logo": "/images/bands/band-nine.png",
+        "url": null,
+        "order": 9
+    },
+    {
+        "id": "band-10",
+        "name": "Band Ten",
+        "logo": "/images/bands/band-ten.png",
+        "url": null,
+        "order": 10
+    }
+]
