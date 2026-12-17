@@ -38,7 +38,9 @@ export default function BrandSection() {
 
                 {/* Facebook */}
                 <a
-                    href="#"
+                    href="https://www.facebook.com/TheOnlyDiabolusXMachina"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label="DXM India on Facebook"
                     className="text-[var(--text-secondary)] transition-colors duration-300 hover:text-[var(--wine-light)]"
                 >
