@@ -263,18 +263,33 @@ export default function BandApplicationForm({ applicationType }) {
       className="space-y-10 rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-[0_20px_80px_rgba(0,0,0,0.3)] backdrop-blur-2xl sm:p-8 lg:p-10"
     >
       {/* Form heading */}
-      <div className="border-b border-white/10 pb-6">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E58AA8]">
-          Application Form
-        </span>
+      <div className="border-b border-white/10 pb-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E58AA8]">
+            Application Form
+          </span>
 
-        <h3 className="mt-2 text-2xl font-black uppercase text-white sm:text-3xl">
-          Band Information
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#C2184B]/30 bg-[#641B32]/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E58AA8]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C2184B]" />
+            {applicationType === "touring"
+              ? "Touring Application"
+              : "Record Label Application"}
+          </span>
+        </div>
+
+        <h3 className="mt-4 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl lg:text-4xl">
+          {applicationType === "touring" ? "Touring & Booking" : "Record Label"}
+          <span className="mt-1 block text-white/45">Application</span>
         </h3>
 
-        <p className="mt-2 text-sm leading-6 text-white/45">
-          Provide accurate information about your band and include accessible
-          links to your music and materials. Fields marked with * are required.
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-white/50">
+          {applicationType === "touring"
+            ? "Apply for live bookings, touring opportunities and performance collaborations with DXM India."
+            : "Submit your music for consideration and explore potential record label partnerships with DXM India."}
+        </p>
+
+        <p className="mt-3 text-xs text-white/35">
+          Fields marked with * are required.
         </p>
       </div>
 

@@ -749,7 +749,33 @@ button {
   }
 }
 
+/*======= DXM Stage Spotlight Animation */
 
+@keyframes spotlightLeft {
+    0%, 100% {
+        transform: translateX(0) rotate(-12deg);
+    }
+    50% {
+        transform: translateX(65vw) rotate(12deg);
+    }
+}
+
+@keyframes spotlightRight {
+    0%, 100% {
+        transform: translateX(0) rotate(12deg);
+    }
+    50% {
+        transform: translateX(-65vw) rotate(-12deg);
+    }
+}
+
+/* Accessibility: Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    [class*="spotlightLeft"],
+    [class*="spotlightRight"] {
+        animation: none !important;
+    }
+}
 /* =============================================== Uses Example =========================================== 
 
 Primary: main-cta shine
