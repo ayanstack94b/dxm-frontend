@@ -160,87 +160,90 @@ export default function BandApplicationForm({ applicationType }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+    const handleSubmit = async (event) => {
+      event.preventDefault();
 
-    setFormError("");
+      setFormError("");
 
-    if (!validateForm()) {
-      setFormError("Please review the highlighted fields before submitting.");
-      return;
-    }
-
-    if (!API_URL) {
-      setFormError(
-        "The application API is not configured. Please contact DXM.",
-      );
-      return;
-    }
-
-    const validLinks = (links) =>
-      links.filter((link) => link.label.trim() && link.url.trim());
-
-    const payload = {
-      applicationType:
-        applicationType === "touring" ? "touring_booking" : "demo_submission",
-
-      bandName: formData.bandName.trim(),
-      city: formData.city.trim(),
-      country: formData.country.trim(),
-      genres: formData.genres.trim(),
-      contactPerson: formData.contactPerson.trim(),
-      officialEmail: formData.officialEmail.trim(),
-      instagramUrl: formData.instagramUrl.trim(),
-      introduction: formData.introduction.trim(),
-      epkLink: formData.epkLink.trim(),
-      logoLink: formData.logoLink.trim(),
-      musicLinks: validLinks(formData.musicLinks),
-      albumLinks: validLinks(formData.albumLinks),
-      socialLinks: validLinks(formData.socialLinks),
-      liveVideoLink: formData.liveVideoLink.trim(),
-      additionalRequirements: formData.additionalRequirements.trim(),
-    };
-
-    if (applicationType === "touring") {
-      payload.touringExperience = formData.touringExperience.trim();
-      payload.preferredRegions = formData.preferredRegions.trim();
-    } else {
-      payload.releaseStatus = formData.releaseStatus.trim();
-      payload.discography = formData.discography.trim();
-      payload.upcomingReleases = formData.upcomingReleases.trim();
-      payload.partnershipGoals = formData.partnershipGoals.trim();
-    }
-
-    try {
-      setIsSubmitting(true);
-
-      const response = await fetch(`${API_URL}/band-applications`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          result.message ||
-            result.error ||
-            "Your application could not be submitted. Please try again.",
-        );
+      if (!validateForm()) {
+        setFormError("Please review the highlighted fields before submitting.");
+        return;
       }
 
-      setIsSubmitted(true);
-      setFormData(initialFormData);
-      setErrors({});
-    } catch (error) {
-      setFormError(error.message || "Something went wrong. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+      if (!API_URL) {
+        setFormError(
+          "The application API is not configured. Please contact DXM.",
+        );
+        return;
+      }
+
+      const validLinks = (links) =>
+        links.filter((link) => link.label.trim() && link.url.trim());
+
+      const payload = {
+        applicationType:
+          applicationType === "touring" ? "touring_booking" : "demo_submission",
+
+        bandName: formData.bandName.trim(),
+        city: formData.city.trim(),
+        country: formData.country.trim(),
+        genres: formData.genres.trim(),
+        contactPerson: formData.contactPerson.trim(),
+        officialEmail: formData.officialEmail.trim(),
+        instagramUrl: formData.instagramUrl.trim(),
+        introduction: formData.introduction.trim(),
+        epkLink: formData.epkLink.trim(),
+        logoLink: formData.logoLink.trim(),
+        musicLinks: validLinks(formData.musicLinks),
+        albumLinks: validLinks(formData.albumLinks),
+        socialLinks: validLinks(formData.socialLinks),
+        liveVideoLink: formData.liveVideoLink.trim(),
+        additionalRequirements: formData.additionalRequirements.trim(),
+      };
+
+      if (applicationType === "touring") {
+        payload.touringExperience = formData.touringExperience.trim();
+        payload.preferredRegions = formData.preferredRegions
+          .split(",")
+          .map((region) => region.trim())
+          .filter(Boolean);
+      } else {
+        payload.releaseStatus = formData.releaseStatus.trim();
+        payload.discography = formData.discography.trim();
+        payload.upcomingReleases = formData.upcomingReleases.trim();
+        payload.partnershipGoals = formData.partnershipGoals.trim();
+      }
+
+      try {
+        setIsSubmitting(true);
+
+        const response = await fetch(`${API_URL}/band-applications`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(
+            result.message ||
+              result.error ||
+              "Your application could not be submitted. Please try again.",
+          );
+        }
+
+        setIsSubmitted(true);
+        setFormData(initialFormData);
+        setErrors({});
+      } catch (error) {
+        setFormError(error.message || "Something went wrong. Please try again.");
+      } finally {
+        setIsSubmitting(false);
+      }
+    };
 
   if (isSubmitted) {
     return (
