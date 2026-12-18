@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+
 import Hero from "./Hero";
 import HomeEventsSection from "./HomeEventsSection";
-
-import { getEvents } from "../../../lib/events";
 import HomeAboutBanner from "./HomeAboutBanner";
 import HomeEventGallery from "./HomeEventGallery";
 import BandsShowcase from "./BandsShowcase";
+import AreYouABand from "./AreYouABand";
 
+import { getEvents } from "../../../lib/events";
 
 export default function HomePageContent() {
   const [featuredEvents, setFeaturedEvents] = useState([]);
@@ -18,21 +19,23 @@ export default function HomePageContent() {
 
     const fetchHomepageEvents = async () => {
       try {
-       const response = await getEvents({
-         limit: 100,
-       });
+        const response = await getEvents({
+          limit: 100,
+        });
 
         const events = response.data || [];
-console.log(
-  "Homepage events:",
-  events.map((event) => ({
-    title: event.title,
-    type: event.type,
-    status: event.status,
-    isFeatured: event.isFeatured,
-    eventDate: event.eventDate,
-  })),
-);
+
+        console.log(
+          "Homepage events:",
+          events.map((event) => ({
+            title: event.title,
+            type: event.type,
+            status: event.status,
+            isFeatured: event.isFeatured,
+            eventDate: event.eventDate,
+          })),
+        );
+
         // Use Kolkata's current calendar date.
         const dateParts = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Asia/Kolkata",
@@ -47,31 +50,31 @@ console.log(
 
         const today = `${dateValues.year}-${dateValues.month}-${dateValues.day}`;
 
-    const upcomingFeatured = events
-      .filter((event) => {
-        if (event.status !== "published" || event.isFeatured !== true) {
-          return false;
+        const upcomingFeatured = events
+          .filter((event) => {
+            if (event.status !== "published" || event.isFeatured !== true) {
+              return false;
+            }
+
+            // Include featured tours.
+            if (event.type === "tour") {
+              return true;
+            }
+
+            // Gigs are classified using eventDate.
+            return event.eventDate && event.eventDate >= today;
+          })
+          .sort((a, b) => {
+            // Show date-based gigs first, followed by tours.
+            if (a.type === "tour") return 1;
+            if (b.type === "tour") return -1;
+
+            return a.eventDate.localeCompare(b.eventDate);
+          });
+
+        if (isMounted) {
+          setFeaturedEvents(upcomingFeatured);
         }
-
-        // Include featured tours (their dates are stored differently).
-        if (event.type === "tour") {
-          return true;
-        }
-
-        // Gigs are classified using eventDate.
-        return event.eventDate && event.eventDate >= today;
-      })
-      .sort((a, b) => {
-        // Show date-based gigs first, followed by tours.
-        if (a.type === "tour") return 1;
-        if (b.type === "tour") return -1;
-
-        return a.eventDate.localeCompare(b.eventDate);
-      });
-
-    if (isMounted) {
-      setFeaturedEvents(upcomingFeatured);
-    }
       } catch (error) {
         console.error("Homepage events fetch error:", error);
       }
@@ -112,9 +115,13 @@ console.log(
       />
 
       <HomeAboutBanner />
+
       <HomeEventGallery />
+
       <BandsShowcase />
 
+      {/* Are You a Band CTA */}
+      <AreYouABand />
     </main>
   );
 }

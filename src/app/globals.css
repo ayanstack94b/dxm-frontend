@@ -645,54 +645,67 @@ button {
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* Rotating luminous border */
+/* Aggressive neon — animated leading edge */
+
+
+@property --band-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
 .band-cta-border::before {
   content: "";
   position: absolute;
-  inset: -150%;
-  z-index: 0;
-
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 275deg,
-    rgba(100, 27, 50, 0.5) 290deg,
-    #641b32 305deg,
-    #8c2045 318deg,
-    #c2184b 328deg,
-    #ff477d 334deg,
-    #ffffff 337deg,
-    #ff477d 340deg,
-    #c2184b 346deg,
-    transparent 355deg 360deg
-  );
-
-  animation: band-border-rotate 6s linear infinite;
-}
-
-/* Moving ambient glow, confined to the border */
-
-.band-cta-border::after {
-  content: "";
-  position: absolute;
-  inset: -150%;
-  z-index: 0;
-
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 285deg,
-    rgba(100, 27, 50, 0.4) 300deg,
-    rgba(140, 32, 69, 0.8) 318deg,
-    rgba(194, 24, 75, 1) 330deg,
-    rgba(255, 71, 125, 0.9) 338deg,
-    transparent 355deg 360deg
-  );
-
-  filter: blur(18px);
-  opacity: 0.9;
-  animation: band-border-rotate 6s linear infinite;
+  inset: 0;
+  z-index: 1;
+  padding: 1.5px;
+  border-radius: inherit;
   pointer-events: none;
+
+  background: conic-gradient(
+    from var(--band-angle),
+    transparent 0deg,
+    transparent 285deg,
+    #641b32 300deg,
+    #8c2045 312deg,
+    #c2184b 322deg,
+    #ff477d 328deg,
+    #ffffff 331deg,
+    #ff477d 334deg,
+    #c2184b 340deg,
+    transparent 350deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  filter:
+    drop-shadow(0 0 5px #c2184b)
+    drop-shadow(0 0 12px rgba(194, 24, 75, 0.8))
+    drop-shadow(0 0 20px rgba(194, 24, 75, 0.45));
+
+  animation: band-neon-rotate 5s linear infinite;
 }
+
+@keyframes band-neon-rotate {
+  from {
+    --band-angle: 0deg;
+  }
+
+  to {
+    --band-angle: 360deg;
+  }
+}
+
 
 /* Glass card — unchanged */
 
@@ -730,7 +743,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band-cta-border::before {
+  .band-cta-border::before,
+  .band-cta-border::after {
     animation: none;
   }
 }
