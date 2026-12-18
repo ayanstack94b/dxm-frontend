@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 /* ===================================Global variables */
@@ -8,28 +7,28 @@
 
   --background: #090707;
   --foreground: #f5f5f5;
-  --text-secondary: #B8B3B5;
+  --text-secondary: #b8b3b5;
 
   /* Brand colours */
-  --wine: #641B32;
-  --wine-light: #8C2045;
-  --cherry: #C2184B;
+  --wine: #641b32;
+  --wine-light: #8c2045;
+  --cherry: #c2184b;
 
   /* Main CTA */
   --cta-gradient: linear-gradient(
     105deg,
-    #641B32 0%,
-    #8C2045 52%,
-    #C2184B 100%
+    #641b32 0%,
+    #8c2045 52%,
+    #c2184b 100%
   );
 
-  --cta-text: #FFFFFF;
+  --cta-text: #ffffff;
   --cta-radius: 8px;
   --cta-padding-y: 14px;
   --cta-padding-x: 28px;
 
   --cta-shadow: 0 4px 18px rgba(100, 27, 50, 0.25);
-  --cta-shadow-hover: 0 6px 24px rgba(194, 24, 75, 0.30);
+  --cta-shadow-hover: 0 6px 24px rgba(194, 24, 75, 0.3);
 
   /* Shine */
   --shine-width: 45%;
@@ -37,38 +36,36 @@
   --shine-interval: 3s;
 
   /* Secondary buttons */
-  --secondary-border: #8C2045;
-  --secondary-text: #FFFFFF;
+  --secondary-border: #8c2045;
+  --secondary-text: #ffffff;
 
   /* Ghost buttons */
-  --ghost-background: #1A1A1A;
+  --ghost-background: #1a1a1a;
   --ghost-hover: #252025;
 
   /* Links */
-  --link-color: #D65A7C;
-  --link-hover: #F04475;
+  --link-color: #d65a7c;
+  --link-hover: #f04475;
 
   /* Shared styles */
   --button-radius: 8px;
   --button-transition: 250ms ease;
 
-    /*==================================== Glassmorphism system */
+  /*==================================== Glassmorphism system */
 
   --glass-bg: rgba(20, 17, 19, 0.65);
   --glass-bg-hover: rgba(32, 24, 28, 0.78);
 
-  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.1);
   --glass-border-hover: rgba(255, 255, 255, 0.18);
 
   --glass-blur: 18px;
   --glass-blur-strong: 24px;
 
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.30);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 
   --glass-radius: 14px;
   --glass-transition: 300ms ease;
-
-
 }
 
 /* =========================================Global reset */
@@ -95,7 +92,7 @@ body {
     ),
     radial-gradient(
       ellipse 65% 55% at 90% 55%,
-      rgba(100, 27, 50, 0.20) 0%,
+      rgba(100, 27, 50, 0.2) 0%,
       transparent 75%
     ),
     radial-gradient(
@@ -122,27 +119,25 @@ button {
 /*============================================= Banner image loading fallback */
 
 @keyframes dxm-logo-float {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
 
-    50% {
-        transform: translateY(-10px);
-    }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .dxm-logo-float {
-    animation: dxm-logo-float 2.5s ease-in-out infinite;
+  animation: dxm-logo-float 2.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .dxm-logo-float {
-        animation: none;
-    }
+  .dxm-logo-float {
+    animation: none;
+  }
 }
-
-
 
 /*====================================== Main CTA =======================================*/
 
@@ -215,7 +210,7 @@ button {
 .secondary-btn:hover {
   background: rgba(100, 27, 50, 0.18);
   border-color: var(--cherry);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .secondary-btn:active {
@@ -233,7 +228,7 @@ button {
   padding: var(--cta-padding-y) var(--cta-padding-x);
 
   background: var(--ghost-background);
-  color: #FFFFFF;
+  color: #ffffff;
 
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -249,7 +244,7 @@ button {
 
 .ghost-btn:hover {
   background: var(--ghost-hover);
-  border-color: #4A303A;
+  border-color: #4a303a;
 }
 
 .ghost-btn:active {
@@ -344,7 +339,7 @@ button {
 .secondary-btn:focus-visible,
 .ghost-btn:focus-visible,
 .text-link:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid #ffffff;
   outline-offset: 4px;
 }
 
@@ -371,7 +366,7 @@ button {
     display: none;
   }
 
-    .glass-card {
+  .glass-card {
     transition: none;
   }
 
@@ -389,10 +384,7 @@ button {
   }
 }
 
- 
-
-
-  /* =========================================
+/* =========================================
    GLASS MORPHISM SYSTEM
 ========================================= */
 
@@ -448,201 +440,299 @@ button {
 
 /* Navigation glass */
 .glass-nav {
-  background: rgba(45, 45, 45, 0.30);
+  background: rgba(45, 45, 45, 0.3);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(14px);
 }
 
-
 /* =========================================
    BANDS SHOWCASE MARQUEE
 ========================================= */
 
 .bands-marquee {
-    width: 100%;
-    overflow: hidden;
+  width: 100%;
+  overflow: hidden;
 }
 
 .bands-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
+  display: flex;
+  width: max-content;
+  will-change: transform;
 }
 
 .bands-track-right {
-    animation: bands-scroll-right 35s linear infinite;
+  animation: bands-scroll-right 35s linear infinite;
 }
 
 .bands-track-left {
-    animation: bands-scroll-left 35s linear infinite;
+  animation: bands-scroll-left 35s linear infinite;
 }
 
 .bands-marquee:hover .bands-track {
-    animation-play-state: paused;
+  animation-play-state: paused;
 }
 
 @keyframes bands-scroll-left {
-    from {
-        transform: translateX(0);
-    }
+  from {
+    transform: translateX(0);
+  }
 
-    to {
-        transform: translateX(-50%);
-    }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes bands-scroll-right {
-    from {
-        transform: translateX(-50%);
-    }
+  from {
+    transform: translateX(-50%);
+  }
 
-    to {
-        transform: translateX(0);
-    }
+  to {
+    transform: translateX(0);
+  }
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-    .bands-track {
-        animation: none !important;
-        transform: none !important;
-    }
+  .bands-track {
+    animation: none !important;
+    transform: none !important;
+  }
 }
-
-
 
 /* =========================================
    BANDS SHOWCASE — GLASS & AMBIENT LIGHT
 ========================================= */
 
 .bands-showcase-glass {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-    /* Override the standard glass surface locally */
-    background: rgba(15, 10, 13, 0.24);
-    border: 1px solid rgba(255, 255, 255, 0.13);
+  /* Override the standard glass surface locally */
+  background: rgba(15, 10, 13, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.13);
 
-    backdrop-filter: blur(28px) saturate(150%);
-    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
 
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        0 12px 45px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 45px rgba(0, 0, 0, 0.25);
 }
 
 /* Subtle glass highlight */
 
 .bands-showcase-glass::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 
-    background: linear-gradient(
-        115deg,
-        rgba(255, 255, 255, 0.055),
-        transparent 25%,
-        transparent 75%,
-        rgba(255, 255, 255, 0.025)
-    );
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.055),
+    transparent 25%,
+    transparent 75%,
+    rgba(255, 255, 255, 0.025)
+  );
 }
 
 /* Logo edge dissolve */
 
 .bands-marquee-mask {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.2) 5%,
-        #000 17%,
-        #000 83%,
-        rgba(0, 0, 0, 0.2) 95%,
-        transparent 100%
-    );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 5%,
+    #000 17%,
+    #000 83%,
+    rgba(0, 0, 0, 0.2) 95%,
+    transparent 100%
+  );
 
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.2) 5%,
-        #000 17%,
-        #000 83%,
-        rgba(0, 0, 0, 0.2) 95%,
-        transparent 100%
-    );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 5%,
+    #000 17%,
+    #000 83%,
+    rgba(0, 0, 0, 0.2) 95%,
+    transparent 100%
+  );
 }
 
 /* Ambient light layers */
 
 .bands-ambient-glow {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
 
-    width: 380px;
-    height: 300px;
+  width: 380px;
+  height: 300px;
 
-    border-radius: 50%;
-    filter: blur(65px);
-    opacity: 0.65;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.65;
 
-    pointer-events: none;
-    transform: translateY(-50%);
+  pointer-events: none;
+  transform: translateY(-50%);
 
-    animation: bands-glow-pulse 6s ease-in-out infinite alternate;
+  animation: bands-glow-pulse 6s ease-in-out infinite alternate;
 }
 
 .bands-ambient-glow-left {
-    left: -190px;
+  left: -190px;
 
-    background: radial-gradient(
-        ellipse,
-        rgba(194, 24, 75, 0.85) 0%,
-        rgba(140, 32, 69, 0.55) 35%,
-        rgba(100, 27, 50, 0.2) 60%,
-        transparent 75%
-    );
+  background: radial-gradient(
+    ellipse,
+    rgba(194, 24, 75, 0.85) 0%,
+    rgba(140, 32, 69, 0.55) 35%,
+    rgba(100, 27, 50, 0.2) 60%,
+    transparent 75%
+  );
 }
 
 .bands-ambient-glow-right {
-    right: -190px;
+  right: -190px;
 
-    background: radial-gradient(
-        ellipse,
-        rgba(194, 24, 75, 0.75) 0%,
-        rgba(100, 27, 50, 0.5) 40%,
-        rgba(100, 27, 50, 0.15) 65%,
-        transparent 75%
-    );
+  background: radial-gradient(
+    ellipse,
+    rgba(194, 24, 75, 0.75) 0%,
+    rgba(100, 27, 50, 0.5) 40%,
+    rgba(100, 27, 50, 0.15) 65%,
+    transparent 75%
+  );
 
-    animation-delay: -3s;
+  animation-delay: -3s;
 }
 
 @keyframes bands-glow-pulse {
-    from {
-        opacity: 0.4;
-        transform: translateY(-50%) scale(0.9);
-    }
+  from {
+    opacity: 0.4;
+    transform: translateY(-50%) scale(0.9);
+  }
 
-    to {
-        opacity: 0.8;
-        transform: translateY(-50%) scale(1.15);
-    }
+  to {
+    opacity: 0.8;
+    transform: translateY(-50%) scale(1.15);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bands-ambient-glow {
-        animation: none;
-        opacity: 0.55;
-    }
+  .bands-ambient-glow {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+/* ARE YOU A BAND — ROTATING GLASS BORDER */
+
+.band-cta-border {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.5px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Rotating luminous border */
+
+.band-cta-border::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  z-index: 0;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 275deg,
+    rgba(100, 27, 50, 0.5) 290deg,
+    #641b32 305deg,
+    #8c2045 318deg,
+    #c2184b 328deg,
+    #ff477d 334deg,
+    #ffffff 337deg,
+    #ff477d 340deg,
+    #c2184b 346deg,
+    transparent 355deg 360deg
+  );
+
+  animation: band-border-rotate 6s linear infinite;
+}
+
+/* Moving ambient glow, confined to the border */
+
+.band-cta-border::after {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  z-index: 0;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 285deg,
+    rgba(100, 27, 50, 0.4) 300deg,
+    rgba(140, 32, 69, 0.8) 318deg,
+    rgba(194, 24, 75, 1) 330deg,
+    rgba(255, 71, 125, 0.9) 338deg,
+    transparent 355deg 360deg
+  );
+
+  filter: blur(18px);
+  opacity: 0.9;
+  animation: band-border-rotate 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Glass card — unchanged */
+
+.band-cta-glass {
+  min-height: 400px;
+  overflow: hidden;
+  background: rgba(15, 11, 14, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 23px;
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 45px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes band-border-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .band-cta-border {
+    border-radius: 20px;
+  }
+
+  .band-cta-glass {
+    min-height: 0;
+    border-radius: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-cta-border::before {
+    animation: none;
+  }
 }
 
 
