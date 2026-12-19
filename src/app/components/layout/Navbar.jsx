@@ -10,7 +10,7 @@ import Image from "next/image";
 
 const navigationLinks = [
     { label: "Home", href: "/" },
-    { label: "About DXM", href: "/about" },
+    { label: "About DXM", href: "/aboutus" },
     { label: "Events", href: "/events" },
     { label: "Gallery", href: "/gallery" },
     { label: "Blogs", href: "/blogs" },

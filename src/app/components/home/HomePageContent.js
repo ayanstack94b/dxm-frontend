@@ -11,72 +11,100 @@ import AreYouABand from "./AreYouABand";
 
 import { getEvents } from "../../../lib/events";
 
+// Get today's date using Kolkata's calendar.
+const getToday = () => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const values = Object.fromEntries(
+    parts.map(({ type, value }) => [type, value]),
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+};
+
+// Find the first upcoming tour stop.
+const getTourStartDate = (stops = [], today) => {
+  const dates = stops
+    .map((stop) => {
+      const value =
+        stop.date || stop.eventDate || stop.startDate || stop.showDate;
+
+      if (!value) return null;
+
+      const date = String(value).slice(0, 10);
+
+      return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+    })
+    .filter((date) => date && date >= today)
+    .sort();
+
+  return dates[0] || null;
+};
+
+const getEventStartDate = (event, today) => {
+  if (event.type === "gig") {
+    const date = event.eventDate ? String(event.eventDate).slice(0, 10) : null;
+
+    return date && date >= today ? date : null;
+  }
+
+  if (event.type === "tour") {
+    return getTourStartDate(event.stops, today);
+  }
+
+  return null;
+};
+
 export default function HomePageContent() {
+  const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [featuredEvents, setFeaturedEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
 
     const fetchHomepageEvents = async () => {
       try {
-        const response = await getEvents({
-          limit: 100,
-        });
+        setLoading(true);
+        setError(false);
 
+        const response = await getEvents({ limit: 100 });
         const events = response.data || [];
+        const today = getToday();
 
-        console.log(
-          "Homepage events:",
-          events.map((event) => ({
-            title: event.title,
-            type: event.type,
-            status: event.status,
-            isFeatured: event.isFeatured,
-            eventDate: event.eventDate,
-          })),
-        );
-
-        // Use Kolkata's current calendar date.
-        const dateParts = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Kolkata",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        }).formatToParts(new Date());
-
-        const dateValues = Object.fromEntries(
-          dateParts.map(({ type, value }) => [type, value]),
-        );
-
-        const today = `${dateValues.year}-${dateValues.month}-${dateValues.day}`;
-
-        const upcomingFeatured = events
-          .filter((event) => {
-            if (event.status !== "published" || event.isFeatured !== true) {
-              return false;
-            }
-
-            // Include featured tours.
-            if (event.type === "tour") {
-              return true;
-            }
-
-            // Gigs are classified using eventDate.
-            return event.eventDate && event.eventDate >= today;
-          })
-          .sort((a, b) => {
-            // Show date-based gigs first, followed by tours.
-            if (a.type === "tour") return 1;
-            if (b.type === "tour") return -1;
-
-            return a.eventDate.localeCompare(b.eventDate);
-          });
+        const eligibleEvents = events
+          .filter((event) => event.status === "published")
+          .map((event) => ({
+            ...event,
+            homepageDate: getEventStartDate(event, today),
+          }))
+          .filter((event) => event.homepageDate)
+          .sort((a, b) => a.homepageDate.localeCompare(b.homepageDate));
 
         if (isMounted) {
-          setFeaturedEvents(upcomingFeatured);
+          setUpcomingEvents(eligibleEvents.slice(0, 3));
+
+          // Preserve the existing Hero's featured-event behaviour.
+          setFeaturedEvents(
+            eligibleEvents.filter((event) => event.isFeatured === true),
+          );
         }
-      } catch (error) {
-        console.error("Homepage events fetch error:", error);
+      } catch (err) {
+        console.error("Homepage events fetch error:", err);
+
+        if (isMounted) {
+          setError(true);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
@@ -87,31 +115,14 @@ export default function HomePageContent() {
     };
   }, []);
 
-  const featuredEvent = featuredEvents[0];
-
   return (
     <main className="min-h-screen w-full">
       <Hero featuredEvents={featuredEvents} />
 
       <HomeEventsSection
-        featuredEvent={
-          featuredEvent
-            ? {
-                title: featuredEvent.title,
-                posterUrl: featuredEvent.poster?.url,
-                dateLabel: featuredEvent.eventDate,
-                venueLabel: [
-                  featuredEvent.venue?.name,
-                  featuredEvent.venue?.city,
-                ]
-                  .filter(Boolean)
-                  .join(", "),
-                description:
-                  "Experience the underground metal scene with DXM India. Discover upcoming gigs, extreme music and independent metal communities.",
-                href: `/events?type=${featuredEvent.type === "tour" ? "tour" : "gig"}&event=${encodeURIComponent(featuredEvent.slug)}`,
-              }
-            : null
-        }
+        events={upcomingEvents}
+        loading={loading}
+        error={error}
       />
 
       <HomeAboutBanner />
@@ -120,7 +131,6 @@ export default function HomePageContent() {
 
       <BandsShowcase />
 
-      {/* Are You a Band CTA */}
       <AreYouABand />
     </main>
   );
