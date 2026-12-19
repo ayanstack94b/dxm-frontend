@@ -274,13 +274,11 @@ export default function HomeEventsSection({
                   [scrollbar-width:none]
                   [&::-webkit-scrollbar]:hidden
                   md:mx-auto md:grid md:w-full 
- md:max-w-[1440px]
-md:grid-cols-3 md:gap-10
-md:overflow-visible md:px-0 md:pb-0
-lg:gap-12
-xl:gap-14
-                  
-                "
+                    md:max-w-[1440px]
+                    md:grid-cols-3 md:gap-10
+                    md:overflow-visible md:px-0 md:pb-0
+                    lg:gap-12
+                    xl:gap-14"
         >
           {loading ? (
             Array.from({ length: 3 }).map((_, index) => (

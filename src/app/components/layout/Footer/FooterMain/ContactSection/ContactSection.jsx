@@ -16,7 +16,7 @@ export default function ContactSection() {
                     href="tel:+918274967192"
                     className="w-fit text-sm text-[var(--text-secondary)] transition-colors duration-300 hover:text-[var(--wine-light)]"
                 >
-                    +91 8274967192
+                    +91 82829 88234
                 </a>
 
                 {/* Email */}
