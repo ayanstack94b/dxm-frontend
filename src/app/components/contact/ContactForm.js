@@ -106,9 +106,9 @@ export default function ContactForm() {
           </h2>
 
           <p className="mt-5 text-sm leading-7 text-white/65 sm:text-base">
-            Tell us what you&lsquo;re looking for. Whether it&apos;s an event enquiry,
-            booking request or potential collaboration, send us a message and
-            our team will get back to you.
+            Tell us what you&lsquo;re looking for. Whether it&apos;s an event
+            enquiry, booking request or potential collaboration, send us a
+            message and our team will get back to you.
           </p>
 
           <div className="mt-8 border-l-2 border-[#8C2045] pl-5">
@@ -130,6 +130,7 @@ export default function ContactForm() {
               aria-hidden="true"
             >
               <label htmlFor="contact-website">Leave this field empty</label>
+
               <input
                 id="contact-website"
                 type="text"
@@ -137,7 +138,9 @@ export default function ContactForm() {
                 value={formData.website}
                 onChange={handleChange}
                 tabIndex={-1}
-                autoComplete="off"
+                autoComplete="new-password"
+                readOnly
+                aria-hidden="true"
               />
             </div>
 

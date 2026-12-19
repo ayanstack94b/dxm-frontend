@@ -10,6 +10,7 @@ import BandsShowcase from "./BandsShowcase";
 import AreYouABand from "./AreYouABand";
 
 import { getEvents } from "../../../lib/events";
+import ContactUsBanner from "./ContactUsBanner";
 
 // Get today's date using Kolkata's calendar.
 const getToday = () => {
@@ -132,6 +133,8 @@ export default function HomePageContent() {
       <BandsShowcase />
 
       <AreYouABand />
+
+      <ContactUsBanner />
     </main>
   );
 }
