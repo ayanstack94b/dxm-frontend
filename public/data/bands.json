@@ -68,5 +68,110 @@
         "logo": "/images/bands/band-ten.png",
         "url": null,
         "order": 10
+    },
+    {
+        "id": "band-11",
+        "name": "Band Eleven",
+        "logo": "/images/bands/band-eleven.jpg",
+        "url": null,
+        "order": 11
+    },
+    {
+        "id": "band-12",
+        "name": "Band Twelve",
+        "logo": "/images/bands/band-twelve.png",
+        "url": null,
+        "order": 12
+    },
+    {
+        "id": "band-13",
+        "name": "Band Thirteen",
+        "logo": "/images/bands/band-therteen.png",
+        "url": null,
+        "order": 13
+    },
+    {
+        "id": "band-14",
+        "name": "Band Fourteen",
+        "logo": "/images/bands/band-fourteen.png",
+        "url": null,
+        "order": 14
+    },
+    {
+        "id": "band-15",
+        "name": "Band Fifteen",
+        "logo": "/images/bands/band-fifteen.jpeg",
+        "url": null,
+        "order": 15
+    },
+    {
+        "id": "band-16",
+        "name": "Band Sixteen",
+        "logo": "/images/bands/band-sixteen.png",
+        "url": null,
+        "order": 16
+    },
+    {
+        "id": "band-17",
+        "name": "Band Seventeen",
+        "logo": "/images/bands/band-seventeen.png",
+        "url": null,
+        "order": 17
+    },
+    {
+        "id": "band-18",
+        "name": "Band Eighteen",
+        "logo": "/images/bands/band-eighteen.jpeg",
+        "url": null,
+        "order": 18
+    },
+    {
+        "id": "band-19",
+        "name": "Band Nineteen",
+        "logo": "/images/bands/band-nineteen.png",
+        "url": null,
+        "order": 19
+    },
+    {
+        "id": "band-20",
+        "name": "Band Twenty",
+        "logo": "/images/bands/band-twenty.PNG",
+        "url": null,
+        "order": 20
+    },
+    {
+        "id": "band-21",
+        "name": "Band Twenty-One",
+        "logo": "/images/bands/band-twentyone.png",
+        "url": null,
+        "order": 21
+    },
+    {
+        "id": "band-22",
+        "name": "Band Twenty-Two",
+        "logo": "/images/bands/band-twentytwo.jpeg",
+        "url": null,
+        "order": 22
+    },
+    {
+        "id": "band-23",
+        "name": "Band Twenty-Three",
+        "logo": "/images/bands/band-twentythree.png",
+        "url": null,
+        "order": 23
+    },
+    {
+        "id": "band-24",
+        "name": "Band Twenty-Four",
+        "logo": "/images/bands/band-twentyfour.jpeg",
+        "url": null,
+        "order": 24
+    },
+    {
+        "id": "band-25",
+        "name": "Band Twenty-Five",
+        "logo": "/images/bands/band-twentyfive.jpeg",
+        "url": null,
+        "order": 25
     }
 ]
