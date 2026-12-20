@@ -17,7 +17,7 @@ import metalFacts from "../../../metalFacts";
 
 const LoadingContext = createContext(null);
 
-const MIN_LOADING_TIME = 1200;
+const MIN_LOADING_TIME = 1300;
 const MAX_LOADING_TIME = 8000;
 
 export function useGlobalLoader() {
