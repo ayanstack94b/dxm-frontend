@@ -35,15 +35,22 @@ export function useGlobalLoader() {
 export default function LoadingProvider({ children }) {
     const pathname = usePathname();
 
-    const [isLoading, setIsLoading] = useState(false);
-    const [currentFact, setCurrentFact] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    const [currentFact, setCurrentFact] = useState(() => {
+        const randomIndex = Math.floor(
+            Math.random() * metalFacts.length
+        );
+
+        return metalFacts[randomIndex];
+    });
 
     const previousPath = useRef(pathname);
     const loadingStartedAt = useRef(null);
     const hideTimeout = useRef(null);
     const safetyTimeout = useRef(null);
 
-    const clearTimers = () => {
+    const clearTimers = useCallback(() => {
         if (hideTimeout.current) {
             clearTimeout(hideTimeout.current);
             hideTimeout.current = null;
@@ -53,9 +60,11 @@ export default function LoadingProvider({ children }) {
             clearTimeout(safetyTimeout.current);
             safetyTimeout.current = null;
         }
-    };
+    }, []);
 
     const hideLoader = useCallback(() => {
+        if (loadingStartedAt.current === null) return;
+
         const elapsed =
             Date.now() - loadingStartedAt.current;
 
@@ -92,8 +101,20 @@ export default function LoadingProvider({ children }) {
             loadingStartedAt.current = null;
             clearTimers();
         }, MAX_LOADING_TIME);
-    }, []);
+    }, [clearTimers]);
 
+    // Initial website loading
+    useEffect(() => {
+        loadingStartedAt.current = Date.now();
+
+        const timer = setTimeout(() => {
+            hideLoader();
+        }, 0);
+
+        return () => clearTimeout(timer);
+    }, [hideLoader]);
+
+    // Handle internal route navigation
     useEffect(() => {
         if (previousPath.current !== pathname) {
             previousPath.current = pathname;
@@ -104,11 +125,29 @@ export default function LoadingProvider({ children }) {
         }
     }, [pathname, hideLoader]);
 
+    // Safety timeout for initial loading
+    useEffect(() => {
+        if (!isLoading) return;
+
+        safetyTimeout.current = setTimeout(() => {
+            setIsLoading(false);
+            loadingStartedAt.current = null;
+            clearTimers();
+        }, MAX_LOADING_TIME);
+
+        return () => {
+            if (safetyTimeout.current) {
+                clearTimeout(safetyTimeout.current);
+                safetyTimeout.current = null;
+            }
+        };
+    }, [isLoading, clearTimers]);
+
     useEffect(() => {
         return () => {
             clearTimers();
         };
-    }, []);
+    }, [clearTimers]);
 
     return (
         <LoadingContext.Provider value={{ startLoading }}>
