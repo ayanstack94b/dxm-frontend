@@ -2,175 +2,175 @@
     {
         "id": "band-1",
         "name": "Disquietude Vengeance",
-        "logo": "/images/bands/band-one.png",
+        "logo": "/images/bands-optimized/band-one.webp",
         "url": null,
         "order": 1
     },
     {
         "id": "band-2",
         "name": "Band Two",
-        "logo": "/images/bands/band-two.png",
+        "logo": "/images/bands-optimized/band-two.webp",
         "url": null,
         "order": 2
     },
     {
         "id": "band-3",
         "name": "Band Three",
-        "logo": "/images/bands/band-three.png",
+        "logo": "/images/bands-optimized/band-three.webp",
         "url": null,
         "order": 3
     },
     {
         "id": "band-4",
         "name": "Band Four",
-        "logo": "/images/bands/band-four.png",
+        "logo": "/images/bands-optimized/band-four.webp",
         "url": null,
         "order": 4
     },
     {
         "id": "band-5",
         "name": "Band Five",
-        "logo": "/images/bands/band-five.png",
+        "logo": "/images/bands-optimized/band-five.webp",
         "url": null,
         "order": 5
     },
     {
         "id": "band-6",
         "name": "Band Six",
-        "logo": "/images/bands/band-six.png",
+        "logo": "/images/bands-optimized/band-six.webp",
         "url": null,
         "order": 6
     },
     {
         "id": "band-7",
         "name": "Band Seven",
-        "logo": "/images/bands/band-seven.png",
+        "logo": "/images/bands-optimized/band-seven.webp",
         "url": null,
         "order": 7
     },
     {
         "id": "band-8",
         "name": "Band Eight",
-        "logo": "/images/bands/band-eight.png",
+        "logo": "/images/bands-optimized/band-eight.webp",
         "url": null,
         "order": 8
     },
     {
         "id": "band-9",
         "name": "Band Nine",
-        "logo": "/images/bands/band-nine.png",
+        "logo": "/images/bands-optimized/band-nine.webp",
         "url": null,
         "order": 9
     },
     {
         "id": "band-10",
         "name": "Band Ten",
-        "logo": "/images/bands/band-ten.png",
+        "logo": "/images/bands-optimized/band-ten.webp",
         "url": null,
         "order": 10
     },
     {
         "id": "band-11",
         "name": "Band Eleven",
-        "logo": "/images/bands/band-eleven.jpg",
+        "logo": "/images/bands-optimized/band-eleven.webp",
         "url": null,
         "order": 11
     },
     {
         "id": "band-12",
         "name": "Band Twelve",
-        "logo": "/images/bands/band-twelve.png",
+        "logo": "/images/bands-optimized/band-twelve.webp",
         "url": null,
         "order": 12
     },
     {
         "id": "band-13",
         "name": "Band Thirteen",
-        "logo": "/images/bands/band-therteen.png",
+        "logo": "/images/bands-optimized/band-therteen.webp",
         "url": null,
         "order": 13
     },
     {
         "id": "band-14",
         "name": "Band Fourteen",
-        "logo": "/images/bands/band-fourteen.png",
+        "logo": "/images/bands-optimized/band-fourteen.webp",
         "url": null,
         "order": 14
     },
     {
         "id": "band-15",
         "name": "Band Fifteen",
-        "logo": "/images/bands/band-fifteen.jpeg",
+        "logo": "/images/bands-optimized/band-fifteen.webp",
         "url": null,
         "order": 15
     },
     {
         "id": "band-16",
         "name": "Band Sixteen",
-        "logo": "/images/bands/band-sixteen.png",
+        "logo": "/images/bands-optimized/band-sixteen.webp",
         "url": null,
         "order": 16
     },
     {
         "id": "band-17",
         "name": "Band Seventeen",
-        "logo": "/images/bands/band-seventeen.png",
+        "logo": "/images/bands-optimized/band-seventeen.webp",
         "url": null,
         "order": 17
     },
     {
         "id": "band-18",
         "name": "Band Eighteen",
-        "logo": "/images/bands/band-eighteen.jpeg",
+        "logo": "/images/bands-optimized/band-eighteen.webp",
         "url": null,
         "order": 18
     },
     {
         "id": "band-19",
         "name": "Band Nineteen",
-        "logo": "/images/bands/band-nineteen.png",
+        "logo": "/images/bands-optimized/band-nineteen.webp",
         "url": null,
         "order": 19
     },
     {
         "id": "band-20",
         "name": "Band Twenty",
-        "logo": "/images/bands/band-twenty.PNG",
+        "logo": "/images/bands-optimized/band-twenty.webp",
         "url": null,
         "order": 20
     },
     {
         "id": "band-21",
         "name": "Band Twenty-One",
-        "logo": "/images/bands/band-twentyone.png",
+        "logo": "/images/bands-optimized/band-twentyone.webp",
         "url": null,
         "order": 21
     },
     {
         "id": "band-22",
         "name": "Band Twenty-Two",
-        "logo": "/images/bands/band-twentytwo.jpeg",
+        "logo": "/images/bands-optimized/band-twentytwo.webp",
         "url": null,
         "order": 22
     },
     {
         "id": "band-23",
         "name": "Band Twenty-Three",
-        "logo": "/images/bands/band-twentythree.png",
+        "logo": "/images/bands-optimized/band-twentythree.webp",
         "url": null,
         "order": 23
     },
     {
         "id": "band-24",
         "name": "Band Twenty-Four",
-        "logo": "/images/bands/band-twentyfour.jpeg",
+        "logo": "/images/bands-optimized/band-twentyfour.webp",
         "url": null,
         "order": 24
     },
     {
         "id": "band-25",
         "name": "Band Twenty-Five",
-        "logo": "/images/bands/band-twentyfive.jpeg",
+        "logo": "/images/bands-optimized/band-twentyfive.webp",
         "url": null,
         "order": 25
     }
