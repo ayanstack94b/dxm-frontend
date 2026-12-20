@@ -1,5 +1,8 @@
 import "./globals.css";
+
 import SmoothScrollProvider from "./components/providers/SmoothScrollProvider";
+import LoadingProvider from "./components/loaders/LoadingProvider";
+
 import Footer from "./components/layout/Footer";
 import Navbar from "./components/layout/Navbar";
 
@@ -13,11 +16,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        {/* Global Navbar */}
-        <Navbar />
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
-        {/* Global Footer */}
-        <Footer />
+        <LoadingProvider>
+          <Navbar />
+
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+
+          <Footer />
+        </LoadingProvider>
       </body>
     </html>
   );

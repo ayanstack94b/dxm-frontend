@@ -77,43 +77,41 @@ export default function BandsShowcase() {
         <section className="w-full overflow-hidden py-16 sm:py-20 lg:py-24">
 
 
-            {/* Wave Animated Heading */}
+            {/* Lightweight Wave Heading */}
             <div className="mx-auto mb-10 max-w-[1900px] px-4 text-center sm:mb-14 sm:px-8 lg:px-12">
 
                 <motion.h2
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, amount: 0.6 }}
+                    viewport={{ once: true, amount: 0.3 }}
                     variants={{
                         hidden: {},
                         visible: {
                             transition: {
-                                staggerChildren: 0.28,
+                                staggerChildren: 0.35,
                             },
                         },
                     }}
-                    className="text-4xl font-black uppercase leading-[0.95] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl"
+                    className="text-3xl font-black uppercase leading-[0.95] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl"
                 >
-                    {["Bands", "We've", "Worked", "With"].map((word, index) => (
+                    {["Bands", "We've", "Worked", "With"].map((word) => (
                         <motion.span
                             key={word}
                             variants={{
                                 hidden: {
                                     opacity: 0,
-                                    y: 35,
-                                    rotateX: -35,
+                                    y: 18,
                                 },
                                 visible: {
                                     opacity: 1,
                                     y: 0,
-                                    rotateX: 0,
                                     transition: {
-                                        duration: 1.2,
-                                        ease: [0.22, 1, 0.36, 1],
+                                        duration: 1.1,
+                                        ease: "easeOut",
                                     },
                                 },
                             }}
-                            className="mr-[0.22em] inline-block origin-bottom"
+                            className="mr-[0.22em] inline-block"
                         >
                             {word}
                         </motion.span>
@@ -121,10 +119,14 @@ export default function BandsShowcase() {
                 </motion.h2>
 
                 <motion.p
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 8 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.6 }}
-                    transition={{ duration: 1, delay: 1.3 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                        duration: 0.8,
+                        delay: 1.3,
+                        ease: "easeOut",
+                    }}
                     className="mx-auto mt-5 max-w-2xl text-xs leading-6 text-white/50 sm:text-sm"
                 >
                     Connected through the underground. United by extreme music.
@@ -133,7 +135,9 @@ export default function BandsShowcase() {
             </div>
 
 
+
             {/* Glass marquee container */}
+            
             <div className="bands-showcase-glass glass-surface relative mx-auto flex w-full max-w-[1900px] flex-col justify-center gap-3 overflow-hidden py-5 sm:gap-5 sm:py-7">
                 {/* Ambient edge lighting */}
                 <div
