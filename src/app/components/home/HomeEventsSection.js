@@ -226,8 +226,8 @@ const { startLoading } = useGlobalLoader();
       {/* Ambient lighting */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#641B32]/10 blur-[130px]" />
 
-      {/* Glass Section Body */}
-      <div className="glass-card relative overflow-hidden rounded-2xl border border-white/10 px-4 py-10 shadow-[0_20px_80px_rgba(0,0,0,0.25)] sm:px-8 sm:py-14 lg:px-12 lg:py-16">
+      {/* Section Body — Transparent */}
+      <div className="relative overflow-hidden px-4 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
         {/* Heading */}
         <div className="mb-12 flex flex-col items-center text-center sm:mb-16">
           <motion.h2
