@@ -8,9 +8,10 @@ import HomeAboutBanner from "./HomeAboutBanner";
 import HomeEventGallery from "./HomeEventGallery";
 import BandsShowcase from "./BandsShowcase";
 import AreYouABand from "./AreYouABand";
+import NewsletterSection from "./NewsletterSection";
+import ContactUsBanner from "./ContactUsBanner";
 
 import { getEvents } from "../../../lib/events";
-import ContactUsBanner from "./ContactUsBanner";
 
 // Get today's date using Kolkata's calendar.
 const getToday = () => {
@@ -139,6 +140,11 @@ export default function HomePageContent() {
       <ContactUsBanner />
 
       {/* <HomeJournalSection /> */}
+
+      {/* Newsletter Subscription */}
+      
+      <NewsletterSection />
+
     </main>
   );
 }
