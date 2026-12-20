@@ -3,10 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 import Link from "next/link";
+import { useGlobalLoader } from "../loaders/LoadingProvider";
+
 
 export default function ContactUsBanner() {
   const shouldReduceMotion = useReducedMotion();
-
+const { startLoading } = useGlobalLoader();
   return (
     <section
       aria-labelledby="home-contact-heading"
@@ -67,6 +69,7 @@ export default function ContactUsBanner() {
             <div className="mt-9">
               <Link
                 href="/contact"
+                onClick={startLoading}
                 className="group main-cta inline-flex min-h-12 items-center justify-center gap-3 px-8 py-3 text-sm font-bold uppercase tracking-wider text-white"
               >
                 Get in Touch

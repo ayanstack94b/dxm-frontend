@@ -3,8 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 import HeroEventCarousel from "./HeroEventCarousel";
+import Link from "next/link";
+import { useGlobalLoader } from "../loaders/LoadingProvider";
+
 
 export default function Hero({
+  
   featuredEvents = [],
   videoSrc = "/videos/dxm-hero.mp4",
   // posterSrc = "/images/dxm-hero-poster.jpg",
@@ -35,7 +39,7 @@ export default function Hero({
         animate: "visible",
         variants: contentVariants,
       };
-
+const { startLoading } = useGlobalLoader();
   return (
     <section
       aria-label="DXM India introduction"
@@ -93,8 +97,9 @@ export default function Hero({
 
           {/* Navigation buttons */}
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
+            <Link
               href="/events"
+              onClick={startLoading}
               className="group main-cta inline-flex min-h-12 items-center justify-center gap-3 bg-white px-7 py-3 text-sm font-bold uppercase tracking-wider text-black transition-colors duration-300 hover:bg-red-600 hover:text-white"
             >
               Explore Events
@@ -102,10 +107,11 @@ export default function Hero({
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 size={18}
               />
-            </a>
+            </Link>
 
-            <a
+            <Link
               href="/aboutus"
+              onClick={startLoading}
               className="group secondary-btn inline-flex min-h-12 items-center justify-center gap-3 border border-white/40 px-7 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
             >
               About DXM
@@ -113,7 +119,7 @@ export default function Hero({
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 size={18}
               />
-            </a>
+            </Link>
           </div>
         </motion.div>
       </div>

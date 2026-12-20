@@ -6,10 +6,12 @@ import {
     motion,
     useReducedMotion,
 } from "framer-motion";
+import { useGlobalLoader } from "../loaders/LoadingProvider";
+
 
 export default function AreYouABand() {
     const shouldReduceMotion = useReducedMotion();
-
+    const { startLoading } = useGlobalLoader();
     const cardVariants = {
         hidden: {
             opacity: 0,
@@ -128,6 +130,7 @@ export default function AreYouABand() {
                         >
                             <Link
                                 href="/for-bands"
+                                onClick={startLoading}
                                 className="main-cta shine group flex min-h-14 w-full items-center justify-center gap-4 px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] sm:min-w-[280px] sm:text-sm"
                             >
                                 <span>Submit Your Band</span>
@@ -140,7 +143,6 @@ export default function AreYouABand() {
                                 </span>
                             </Link>
                         </motion.div>
-
                     </div>
                 </motion.div>
             </div>

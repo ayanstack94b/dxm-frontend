@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useGlobalLoader } from "../loaders/LoadingProvider";
 
 const heading = "ABOUT DXM";
 
 const HomeAboutBanner = () => {
+   const { startLoading } = useGlobalLoader();
   return (
     <section className="relative isolate overflow-hidden bg-[#090909] px-5 py-20 sm:px-8 lg:px-16 lg:py-28">
       {/* Ambient Background */}
@@ -112,6 +114,7 @@ const HomeAboutBanner = () => {
 
               <Link
                 href="/aboutus"
+                onClick={startLoading}
                 className="main-cta shine group inline-flex w-full items-center justify-center gap-4 px-7 py-5 text-[10px] font-bold uppercase tracking-[0.2em] sm:w-auto"
               >
                 Explore Our Story

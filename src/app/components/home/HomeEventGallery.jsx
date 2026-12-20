@@ -4,6 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { useGlobalLoader } from "../loaders/LoadingProvider";
 import {
     motion,
     useReducedMotion,
@@ -35,7 +36,7 @@ export default function HomeEventGallery() {
         [0, 1],
         ["0%", "100%"]
     );
-
+    const { startLoading } = useGlobalLoader();
     return (
         <section className="w-full px-4 py-14 sm:px-8 lg:px-12 lg:py-20">
             <div
@@ -83,10 +84,28 @@ export default function HomeEventGallery() {
                         </p>
                     </div>
 
+
                     {/* Gallery button */}
                     <div className="flex w-full justify-center">
-                        <Link
-                            href="/gallery"
+                        <Link href="/gallery"
+                            onClick={(event) => {
+                                if (
+                                    event.defaultPrevented ||
+                                    event.button !== 0 ||
+                                    event.metaKey ||
+                                    event.ctrlKey ||
+                                    event.shiftKey ||
+                                    event.altKey
+                                ) {
+                                    return;
+                                }
+
+                                if (window.location.pathname === "/gallery") {
+                                    return;
+                                }
+
+                                startLoading();
+                            }}
                             className="main-cta shine group flex w-full max-w-[380px] items-center justify-center gap-4 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.2em] sm:py-5 sm:text-xs"
                         >
                             Explore Full Gallery
@@ -96,6 +115,7 @@ export default function HomeEventGallery() {
                             </span>
                         </Link>
                     </div>
+
 
                 </div>
             </div>
