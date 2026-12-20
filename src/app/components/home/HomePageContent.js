@@ -134,7 +134,11 @@ export default function HomePageContent() {
 
       <AreYouABand />
 
+      {/* <TestimonialsSection /> */}
+
       <ContactUsBanner />
+
+      {/* <HomeJournalSection /> */}
     </main>
   );
 }

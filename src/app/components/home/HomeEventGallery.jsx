@@ -9,6 +9,7 @@ import {
     useReducedMotion,
     useScroll,
     useTransform,
+    useSpring,
 } from "framer-motion";
 
 export default function HomeEventGallery() {
@@ -18,15 +19,22 @@ export default function HomeEventGallery() {
     // Track the section while scrolling
     const { scrollYProgress } = useScroll({
         target: sectionRef,
-        offset: ["start 90%", "center 55%"],
+        offset: ["start 90%", "center 45%"],
     });
 
-    // Move quickly at first and slow down towards the end
-    const overlayX = useTransform(scrollYProgress, (progress) => {
-        const easedProgress = 1 - Math.pow(1 - progress, 3);
-
-        return `${-100 * (1 - easedProgress)}%`;
+    // Smooth out scroll movement
+    const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 70,
+        damping: 25,
+        mass: 0.8,
     });
+
+    // Move the overlay from left to right
+    const overlayX = useTransform(
+        smoothProgress,
+        [0, 1],
+        ["0%", "100%"]
+    );
 
     return (
         <section className="w-full px-4 py-14 sm:px-8 lg:px-12 lg:py-20">
@@ -40,18 +48,19 @@ export default function HomeEventGallery() {
                     alt="DXM India live extreme metal performances"
                     fill
                     priority={false}
-                    sizes="(max-width: 768px) 100vw, 1280px"
+                    sizes="(max-width: 768px) 100vw, 1900px"
                     className="object-cover object-center"
                 />
 
                 {/* Base dark layer */}
                 <div className="absolute inset-0 z-[1] bg-black/15" />
 
-                {/* Animated overlay */}
+                {/* Moving cinematic overlay */}
                 <motion.div
-                    className="absolute inset-0 z-[2] bg-black/35"
+                    className="pointer-events-none absolute inset-0 z-[2] bg-[#090707]/75"
                     style={{
                         x: shouldReduceMotion ? "0%" : overlayX,
+                        boxShadow: "18px 0 55px rgba(194, 24, 75, 0.22)",
                     }}
                 />
 
@@ -73,7 +82,6 @@ export default function HomeEventGallery() {
                             that define DXM India.
                         </p>
                     </div>
-
 
                     {/* Gallery button */}
                     <div className="flex w-full justify-center">
