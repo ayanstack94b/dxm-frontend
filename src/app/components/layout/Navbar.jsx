@@ -14,7 +14,7 @@ const navigationLinks = [
     { label: "About DXM", href: "/aboutus" },
     { label: "Events", href: "/events" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Blogs", href: "/blogs" },
+    // { label: "Blogs", href: "/blogs" },
     { label: "Contact", href: "/contact" },
 ];
 
