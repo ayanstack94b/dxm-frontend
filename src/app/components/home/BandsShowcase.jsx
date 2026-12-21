@@ -275,7 +275,7 @@ export default function BandsShowcase() {
                 CLOSING STATEMENT
             ========================================= */}
 
-            <div className="relative z-10 mx-auto mt-12 w-full px-5 sm:mt-16 sm:px-8 lg:mt-20 lg:px-12">
+            <div className="relative z-10 mx-auto mt-12 hidden w-full px-5 sm:mt-16 sm:block sm:px-8 lg:mt-20 lg:px-12">
 
                 <div className="relative overflow-hidden border-y border-white/[0.08] py-10 sm:py-12 lg:py-16">
 
