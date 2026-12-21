@@ -776,7 +776,128 @@ button {
         animation: none !important;
     }
 }
-/* =============================================== Uses Example =========================================== 
+
+
+/* =========================================
+   BANDS SHOWCASE — FULL WIDTH DESIGN
+========================================= */
+
+.bands-showcase-panel {
+    background:
+        radial-gradient(
+            ellipse 45% 100% at 0% 50%,
+            rgba(194, 24, 75, 0.12),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 45% 100% at 100% 50%,
+            rgba(100, 27, 50, 0.15),
+            transparent 75%
+        ),
+        rgba(15, 10, 13, 0.30);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.bands-showcase-mask {
+    width: 100%;
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 12%,
+        #000 88%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 12%,
+        #000 88%,
+        transparent 100%
+    );
+}
+
+/* Ambient edge lighting */
+
+.bands-showcase-glow {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+
+    width: 350px;
+    height: 320px;
+
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.55;
+
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.bands-showcase-glow-left {
+    left: -230px;
+    background: radial-gradient(
+        circle,
+        rgba(194, 24, 75, 0.65),
+        rgba(100, 27, 50, 0.25) 45%,
+        transparent 72%
+    );
+}
+
+.bands-showcase-glow-right {
+    right: -230px;
+    background: radial-gradient(
+        circle,
+        rgba(140, 32, 69, 0.60),
+        rgba(100, 27, 50, 0.20) 45%,
+        transparent 72%
+    );
+}
+
+/* Mobile optimisation */
+
+@media (max-width: 640px) {
+    .bands-showcase-panel {
+        backdrop-filter: blur(12px) saturate(125%);
+        -webkit-backdrop-filter: blur(12px) saturate(125%);
+    }
+
+    .bands-showcase-glow {
+        width: 230px;
+        height: 240px;
+        filter: blur(55px);
+        opacity: 0.45;
+    }
+
+    .bands-showcase-glow-left {
+        left: -165px;
+    }
+
+    .bands-showcase-glow-right {
+        right: -165px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .bands-showcase-glow {
+        animation: none;
+    }
+}
+
+
+
+
+/* ============================ Uses Example ============================= 
 
 Primary: main-cta shine
 (Use for Get Tickets, Purchase.)
