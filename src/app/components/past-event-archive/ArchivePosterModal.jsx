@@ -69,6 +69,38 @@ export default function ArchivePosterModal({ event, onClose }) {
 
     const isTour = event.archiveType === "tour";
 
+
+    const program =
+        event.program?.length > 0
+            ? event.program
+            : (event.lineup || []).map((band) => ({
+                type: "band",
+                name: band.bandName,
+                linkUrl: band.linkUrl,
+            }));
+
+    const bandLineup = program.filter(
+        (item) => item.type === "band" && item.name
+    );
+
+    const getSafeUrl = (value) => {
+        if (!value || typeof value !== "string") return null;
+
+        try {
+            const url = new URL(value);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                return null;
+            }
+
+            return url.href;
+        } catch {
+            return null;
+        }
+    };
+
+
+
     const eventDate = isTour ? "" : event.eventDate || "";
 
     const venue = event.venue?.name;
@@ -211,6 +243,46 @@ export default function ArchivePosterModal({ event, onClose }) {
                         <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60">
                             {event.description}
                         </p>
+                    )}
+
+                    {/* Band Lineup */}
+                    {bandLineup.length > 0 && (
+                        <div className="mt-6">
+                            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">
+                                Band Lineup
+                            </p>
+
+                            <ul className="space-y-2">
+                                {bandLineup.map((band, index) => {
+                                    const bandUrl = getSafeUrl(band.linkUrl);
+
+                                    return (
+                                        <li
+                                            key={`${band.name}-${index}`}
+                                            className="flex items-center gap-3 text-sm"
+                                        >
+                                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C16A7C]" />
+
+                                            {bandUrl ? (
+                                                <a
+                                                    href={bandUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-2 font-semibold text-white/85 transition-colors hover:text-[#D99AA9]"
+                                                >
+                                                    {band.name}
+                                                    <FiArrowUpRight size={14} />
+                                                </a>
+                                            ) : (
+                                                <span className="font-semibold text-white/85">
+                                                    {band.name}
+                                                </span>
+                                            )}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
                     )}
 
                     <div className="mt-8 space-y-5 border-y border-white/10 py-6">
