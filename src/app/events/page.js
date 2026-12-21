@@ -143,14 +143,24 @@ const handleOpenEvent = useCallback(
     const today = `${dateValues.year}-${dateValues.month}-${dateValues.day}`;
 
     // Determine whether an event has already happened.
-    const isPastEvent = (event) => {
-      if (event.type === "gig" && event.eventDate) {
-        return event.eventDate < today;
-      }
+   const isPastEvent = (event) => {
+     if (event.type === "gig" && event.eventDate) {
+       return event.eventDate < today;
+     }
 
-      // Preserve existing classification for tours.
-      return Boolean(event.isPast);
-    };
+     if (event.type === "tour") {
+       const stopDates = (event.stops || [])
+         .map((stop) => stop.date)
+         .filter(Boolean)
+         .sort();
+
+       if (!stopDates.length) return false;
+
+       return stopDates.every((date) => date < today);
+     }
+
+     return Boolean(event.isPast);
+   };
 
     const featured = events.filter((event) => event.isFeatured);
     const upcoming = events.filter((event) => !isPastEvent(event));
