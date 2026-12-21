@@ -69,9 +69,7 @@ export default function ArchivePosterModal({ event, onClose }) {
 
     const isTour = event.archiveType === "tour";
 
-    const eventDate = isTour
-        ? event.startDate || event.eventDate || event.date || ""
-        : event.eventDate || "";
+    const eventDate = isTour ? "" : event.eventDate || "";
 
     const venue = event.venue?.name;
     const city = event.venue?.city;
@@ -79,6 +77,12 @@ export default function ArchivePosterModal({ event, onClose }) {
     const location = [venue, city]
         .filter(Boolean)
         .join(" · ");
+
+    const tourStops = isTour
+        ? [...(event.stops || [])].sort((a, b) =>
+            (a.date || "").localeCompare(b.date || "")
+        )
+        : [];
 
     const handleDownload = async () => {
         if (!posterUrl) return;
@@ -203,37 +207,80 @@ export default function ArchivePosterModal({ event, onClose }) {
                         {title}
                     </h2>
 
+                    {event.description && (
+                        <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60">
+                            {event.description}
+                        </p>
+                    )}
+
                     <div className="mt-8 space-y-5 border-y border-white/10 py-6">
 
-                        {/* Date */}
-                        <div className="flex items-start gap-4">
-                            <FiCalendar className="mt-0.5 shrink-0 text-[#C16A7C]" />
+                        {isTour ? (
+                            <div className="flex items-start gap-4">
+                                <FiCalendar className="mt-0.5 shrink-0 text-[#C16A7C]" />
 
-                            <div>
-                                <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
-                                    Date
-                                </p>
+                                <div className="min-w-0 flex-1">
+                                    <p className="mb-3 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
+                                        Tour Stops & Dates
+                                    </p>
 
-                                <p className="text-sm font-medium text-white/85">
-                                    {formatDate(eventDate)}
-                                </p>
+                                    {tourStops.length > 0 ? (
+                                        <div className="space-y-3">
+                                            {tourStops.map((stop, index) => (
+                                                <div
+                                                    key={`${stop.city}-${stop.date}-${index}`}
+                                                    className="flex flex-col gap-1 border-b border-white/[0.06] pb-3 last:border-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+                                                >
+                                                    <p className="text-sm font-semibold text-white/90">
+                                                        {stop.city || "Location unavailable"}
+                                                    </p>
+
+                                                    <p className="text-xs text-white/55">
+                                                        {formatDate(stop.date)}
+                                                    </p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <p className="text-sm text-white/50">
+                                            Tour dates unavailable
+                                        </p>
+                                    )}
+                                </div>
                             </div>
-                        </div>
+                        ) : (
+                            <>
+                                {/* Gig Date */}
+                                <div className="flex items-start gap-4">
+                                    <FiCalendar className="mt-0.5 shrink-0 text-[#C16A7C]" />
 
-                        {/* Venue and location */}
-                        <div className="flex items-start gap-4">
-                            <FiMapPin className="mt-0.5 shrink-0 text-[#C16A7C]" />
+                                    <div>
+                                        <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
+                                            Date
+                                        </p>
 
-                            <div>
-                                <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
-                                    Venue / Location
-                                </p>
+                                        <p className="text-sm font-medium text-white/85">
+                                            {formatDate(eventDate)}
+                                        </p>
+                                    </div>
+                                </div>
 
-                                <p className="text-sm font-medium text-white/85">
-                                    {location || "Location unavailable"}
-                                </p>
-                            </div>
-                        </div>
+                                {/* Gig Venue and Location */}
+                                <div className="flex items-start gap-4">
+                                    <FiMapPin className="mt-0.5 shrink-0 text-[#C16A7C]" />
+
+                                    <div>
+                                        <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
+                                            Venue / Location
+                                        </p>
+
+                                        <p className="text-sm font-medium text-white/85">
+                                            {location || "Location unavailable"}
+                                        </p>
+                                    </div>
+                                </div>
+                            </>
+                        )}
 
                     </div>
 

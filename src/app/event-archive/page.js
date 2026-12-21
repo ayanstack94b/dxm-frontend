@@ -50,7 +50,6 @@ export default function EventArchivePage() {
     setSelectedEvent(event);
   }, []);
 
-
   // Fetch gigs and tours.
   useEffect(() => {
     let isMounted = true;
@@ -116,7 +115,18 @@ export default function EventArchivePage() {
         return event.eventDate && event.eventDate < today;
       }
 
-      return Boolean(event.isPast);
+      if (event.archiveType === "tour") {
+        const stopDates = (event.stops || [])
+          .map((stop) => stop.date)
+          .filter(Boolean)
+          .sort();
+
+        if (!stopDates.length) return false;
+
+        return stopDates.every((date) => date < today);
+      }
+
+      return false;
     });
   }, [events]);
 
