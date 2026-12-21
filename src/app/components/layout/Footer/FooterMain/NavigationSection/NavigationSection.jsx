@@ -4,6 +4,7 @@ import Link from "next/link";
 const navigationLinks = [
     { label: "Home", href: "/" },
     { label: "Events", href: "/events" },
+    { label: "Artists / Bands", href: "/for-bands" },
 ];
 
 export default function NavigationSection() {

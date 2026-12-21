@@ -124,7 +124,6 @@ export default function Navbar() {
                     {/* Logo */}
                     <Link
                         href="/"
-                        onClick={(event) => handleNavigation(event, "/")}
                         className="flex shrink-0 items-center gap-3"
                         aria-label="DXM India homepage"
                     >
@@ -134,15 +133,15 @@ export default function Navbar() {
                             width={56}
                             height={56}
                             priority
-                            className="size-12 rounded-full object-contain"
+                            className="size-12 shrink-0 object-contain"
                         />
 
-                        <span className="flex flex-col leading-none text-white">
-                            <span className="text-3xl font-black tracking-tighter">
+                        <span className="flex flex-col items-start justify-center leading-none text-white">
+                            <span className="text-[30px] font-black tracking-[-0.06em]">
                                 DXM
                             </span>
 
-                            <span className="mt-1 text-[9px] font-semibold tracking-[0.45em] text-neutral-400">
+                            <span className="mt-[3px] pl-[2px] text-[9px] font-semibold tracking-[0.42em] text-neutral-400">
                                 INDIA
                             </span>
                         </span>
