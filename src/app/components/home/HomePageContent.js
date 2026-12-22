@@ -134,11 +134,11 @@ export default function HomePageContent() {
 
       {/* <TestimonialsSection /> */}
 
-      <FAQSection />
 
       <ContactUsBanner />
 
       {/* <HomeJournalSection /> */}
+      <FAQSection />
 
       <NewsletterSection />
 

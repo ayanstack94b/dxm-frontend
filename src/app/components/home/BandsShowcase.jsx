@@ -275,35 +275,7 @@ export default function BandsShowcase() {
                 CLOSING STATEMENT
             ========================================= */}
 
-            <div className="relative z-10 mx-auto mt-12 hidden w-full px-5 sm:mt-16 sm:block sm:px-8 lg:mt-20 lg:px-12">
-
-                <div className="relative overflow-hidden border-y border-white/[0.08] py-10 sm:py-12 lg:py-16">
-
-                    {/* Subtle background light */}
-                    <div
-                        className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#641B32]/10 blur-[80px]"
-                        aria-hidden="true"
-                    />
-
-                    <div className="relative z-10 mx-auto max-w-3xl text-center">
-
-                        <p className="mb-4 text-[9px] font-bold uppercase tracking-[0.35em] text-[#D65A7C] sm:text-[10px]">
-                            DXM INDIA / ARTIST NETWORK
-                        </p>
-
-                        <h3 className="text-2xl font-black uppercase leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
-                            More Than Just Shows.
-                        </h3>
-
-                        <p className="mx-auto mt-4 max-w-xl text-xs leading-6 text-white/45 sm:text-sm">
-                            Building connections across India&apos;s underground extreme music scene.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
+           
 
         </section>
     );
