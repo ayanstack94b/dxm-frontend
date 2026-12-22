@@ -122,11 +122,7 @@ export default function HomePageContent() {
     <main className="flex min-h-screen w-full flex-col gap-12 sm:gap-16 lg:gap-24">
       <Hero featuredEvents={featuredEvents} />
 
-      <HomeEventsSection
-        events={upcomingEvents}
-        loading={loading}
-        error={error}
-      />
+      <HomeEventsSection events={upcomingEvents} loading={loading} error={error} />
 
       <HomeAboutBanner />
 
@@ -139,6 +135,7 @@ export default function HomePageContent() {
       {/* <TestimonialsSection /> */}
 
       <FAQSection />
+
       <ContactUsBanner />
 
       {/* <HomeJournalSection /> */}
