@@ -118,7 +118,7 @@ export default function HomePageContent() {
   }, []);
 
   return (
-    <main className="min-h-screen w-full">
+    <main className="flex min-h-screen w-full flex-col gap-12 sm:gap-16 lg:gap-24">
       <Hero featuredEvents={featuredEvents} />
 
       <HomeEventsSection
@@ -142,9 +142,8 @@ export default function HomePageContent() {
       {/* <HomeJournalSection /> */}
 
       {/* Newsletter Subscription */}
-      
-      <NewsletterSection />
 
+      <NewsletterSection />
     </main>
   );
 }
