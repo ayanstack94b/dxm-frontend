@@ -9,6 +9,7 @@ import HomeEventGallery from "./HomeEventGallery";
 import BandsShowcase from "./BandsShowcase";
 import AreYouABand from "./AreYouABand";
 import NewsletterSection from "./NewsletterSection";
+import FAQSection from "./FAQSection";
 import ContactUsBanner from "./ContactUsBanner";
 
 import { getEvents } from "../../../lib/events";
@@ -137,13 +138,13 @@ export default function HomePageContent() {
 
       {/* <TestimonialsSection /> */}
 
+      <FAQSection />
       <ContactUsBanner />
 
       {/* <HomeJournalSection /> */}
 
-      {/* Newsletter Subscription */}
-
       <NewsletterSection />
+
     </main>
   );
 }
